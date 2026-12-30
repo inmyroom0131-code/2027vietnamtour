@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2027 지구별여행자 정기해외여행 | 베트남 빈히만 · 판랑 · 나트랑</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Leaflet.js CSS & JS for Interactive Route Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- Tailwind Custom Theme Config -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Noto Sans KR"', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            coral: {
+              500: '#f97316',
+              600: '#ea580c',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Noto Sans KR', 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .tab-section {
+      display: none;
+      animation: fadeIn 0.22s ease-out;
+    }
+    .tab-section.active {
+      display: block;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .check-item input:checked + span {
+      text-decoration: line-through;
+      color: #94a3b8;
+    }
+
+    #route-map {
+      height: 340px;
+      width: 100%;
+      z-index: 10;
+    }
+    .custom-pin {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 12px;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 3px 8px rgba(15, 23, 42, 0.35);
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 14px;
+      padding: 2px;
+    }
+    .leaflet-popup-content {
+      margin: 10px 12px;
+      font-family: 'Noto Sans KR', sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex justify-center">
+
+  <!-- Mobile App Container -->
+  <div class="w-full max-w-md bg-slate-50 min-h-screen flex flex-col shadow-xl relative">
+
+    <!-- Sticky Header & Top Tab Navigation -->
+    <header class="sticky top-0 z-30 bg-gradient-to-br from-ocean-800 via-ocean-700 to-teal-600 text-white shadow-md">
+      <div class="px-4 pt-3.5 pb-2.5 flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Brand Logos (logo.jpg & tcat.jpg) -->
+          <div class="flex items-center -space-x-2 shrink-0">
+            <div class="w-11 h-11 rounded-full bg-white border-2 border-white/90 shadow-md overflow-hidden flex items-center justify-center z-10">
+              <img src="logo.jpg" alt="지구별 여행자 로고" onerror="handleImgError(this, '🌍', 'from-ocean-500 to-teal-700')" class="w-full h-full object-cover" />
+            </div>
+            <div class="w-11 h-11 rounded-full bg-white border-2 border-white/90 shadow-md overflow-hidden flex items-center justify-center">
+              <img src="tcat.jpg" alt="티캣 로고" onerror="handleImgError(this, '🐱', 'from-amber-400 to-orange-500')" class="w-full h-full object-cover" />
+            </div>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-bold bg-coral-500 px-2 py-0.5 rounded-full">3박 5일</span>
+              <span class="text-[10px] text-ocean-100 font-semibold truncate">2027.03.18(목)~03.22(월)</span>
+            </div>
+            <h1 class="text-[13px] font-extrabold tracking-tight mt-0.5 leading-snug truncate">2027 지구별여행자 정기해외여행</h1>
+            <p class="text-[14px] font-extrabold text-ocean-50 tracking-tight leading-snug truncate">베트남 빈히만 · 판랑 · 나트랑</p>
+          </div>
+        </div>
+        <button onclick="switchTab('budget')" class="shrink-0 bg-white/15 hover:bg-white/25 active:scale-95 transition px-2.5 py-2 rounded-xl text-center">
+          <i class="fa-solid fa-calculator text-sm block"></i>
+          <span class="text-[10px] font-bold mt-0.5 block">환율</span>
+        </button>
+      </div>
+      <!-- Horizontal Scrollable Menu Tabs (11 Menus) -->
+      <nav id="main-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-3 pb-3 pt-1">
+        <button data-tab="schedule" onclick="switchTab('schedule')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-white text-ocean-800 shadow-sm">📅 전체 일정</button>
+        <button data-tab="attendance" onclick="switchTab('attendance')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-white/15 text-white hover:bg-white/25">🙋 출석체크</button>
+        <button data-tab="hotel" onclick="switchTab('hotel')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-white/15 text-white hover:bg-white/25">🏨 숙소 안내</button>
+        <button data-tab="route" onclick="switchTab('route')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-white/15 text-white hover:bg-white/25">🗺️ 거리·동선</button>
+        <button data-tab="vietfood" onclick="switchTab('vietfood')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-white/15 text-white hover:bg-white/25">🍜 베트남 요리</button>
+        <button data-tab="ourfood" onclick="switchTab('ourfood')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-white/15 text-white hover:bg-white/25">🍽️ 식사 정보</button>
+        <button data-tab="entry" onclick="switchTab('entry')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-white/15 text-white hover:bg-white/25">🛂 입국 안내</button>
+        <button data-tab="budget" onclick="switchTab('budget')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-white/15 text-white hover:bg-white/25">💰 예산·환율</button>
+        <button data-tab="shopping" onclick="switchTab('shopping')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-white/15 text-white hover:bg-white/25">🛍️ 쇼핑 리스트</button>
+        <button data-tab="checklist" onclick="switchTab('checklist')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-white/15 text-white hover:bg-white/25">✅ 준비물</button>
+        <button data-tab="phrase" onclick="switchTab('phrase')" class="tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-white/15 text-white hover:bg-white/25">🗣️ 베트남어</button>
+      </nav>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 px-4 py-4 pb-12 space-y-4">
+
+      <!-- =========================================================
+           TOP NICKNAME BAR (SHOWN ON INITIAL LOAD)
+           ========================================================= -->
+      <div id="nickname-bar" class="bg-white rounded-2xl p-3.5 shadow-sm border border-ocean-200/80">
+        <!-- Nickname Select Mode -->
+        <div id="nickname-edit-box" class="space-y-2">
+          <div class="flex items-center justify-between">
+            <label for="nickname-input" class="text-xs font-extrabold text-ocean-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-user-tag text-ocean-600"></i> 본인 닉네임 선택 (출석체크용)
+            </label>
+            <span class="text-[10px] font-bold text-coral-600 bg-orange-50 px-2 py-0.5 rounded-full">20인 명단</span>
+          </div>
+          <div class="flex gap-2">
+            <select id="nickname-input" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-ocean-500 focus:bg-white transition">
+              <option value="">본인 닉네임을 선택하세요</option>
+            </select>
+            <button onclick="saveNickname()" class="shrink-0 bg-ocean-600 hover:bg-ocean-700 active:scale-95 text-white text-xs font-extrabold px-4 py-2 rounded-xl shadow-xs transition">저장</button>
+          </div>
+        </div>
+        <!-- Nickname Saved Mode -->
+        <div id="nickname-saved-box" class="hidden flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-7 h-7 rounded-full bg-ocean-100 text-ocean-700 flex items-center justify-center text-xs font-extrabold shrink-0">
+              <i class="fa-solid fa-user-check"></i>
+            </span>
+            <div class="min-w-0">
+              <p class="text-[10px] text-slate-400 font-bold leading-none">내 닉네임</p>
+              <p id="nickname-display" class="text-xs font-extrabold text-slate-800 truncate mt-0.5"></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button onclick="switchTab('attendance')" class="text-[11px] font-extrabold bg-ocean-600 hover:bg-ocean-700 active:scale-95 text-white px-2.5 py-1.5 rounded-lg transition">출석체크</button>
+            <button onclick="openNicknameEdit()" class="text-[11px] font-bold bg-slate-100 hover:bg-slate-200 text-slate-600 px-2.5 py-1.5 rounded-lg transition">변경</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- =========================================================
+           1. 전체 일정 (SCHEDULE)
+           ========================================================= -->
+      <section id="tab-schedule" class="tab-section active space-y-4">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-plane-departure text-ocean-600"></i> 확정 항공편
+            </h2>
+            <button onclick="copyAllSchedule()" class="text-[11px] font-bold bg-ocean-600 hover:bg-ocean-700 active:scale-95 text-white px-3 py-1.5 rounded-lg shadow-xs transition flex items-center gap-1">
+              <i class="fa-regular fa-copy"></i> 전체 일정 복사
+            </button>
+          </div>
+          <div class="grid grid-cols-1 gap-2 text-xs">
+            <div class="bg-ocean-50/70 rounded-xl p-2.5 border border-ocean-100 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold text-ocean-700 bg-white px-1.5 py-0.5 rounded">출국 · 3/18(목)</span>
+                <p class="font-bold text-slate-800 mt-1">에어서울 RS0115</p>
+              </div>
+              <div class="text-right">
+                <p class="font-extrabold text-ocean-800">19:20 인천 → 23:00 깜란</p>
+                <p class="text-[10px] text-slate-500">비행 약 5시간 40분 (시차 -2시간)</p>
+              </div>
+            </div>
+            <div class="bg-orange-50/70 rounded-xl p-2.5 border border-orange-100 flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-extrabold text-coral-600 bg-white px-1.5 py-0.5 rounded">귀국 · 3/21(일)</span>
+                <p class="font-bold text-slate-800 mt-1">에어부산 BX0104</p>
+              </div>
+              <div class="text-right">
+                <p class="font-extrabold text-coral-600">21:40 깜란 → 04:40(+1) 인천</p>
+                <p class="text-[10px] text-slate-500">3/22(월) 새벽 인천공항 도착</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-[11px] text-slate-500 flex items-center gap-1">
+            <i class="fa-solid fa-location-dot text-ocean-600"></i>
+            각 일정의 <span class="font-bold text-ocean-700">장소 태그</span>를 누르면 구글 지도로 바로 열립니다.
+          </p>
+        </div>
+
+        <div id="schedule-container" class="space-y-4"></div>
+      </section>
+
+      <!-- =========================================================
+           2. 출석체크 (ATTENDANCE CHECK - CLOUDFLARE PAGES + GITHUB)
+           ========================================================= -->
+      <section id="tab-attendance" class="tab-section space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base font-extrabold text-slate-800">🙋 매일 집결 출석체크</h2>
+          <div class="flex items-center gap-1.5">
+            <span id="att-sync-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">🟡 로컬 미리보기</span>
+            <button onclick="fetchAttendance(true)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 text-slate-600 hover:text-ocean-600 active:scale-95 flex items-center justify-center transition" aria-label="새로고침">
+              <i id="att-refresh-icon" class="fa-solid fa-rotate-right text-xs"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Gathering Session Selector -->
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 space-y-2">
+          <label for="att-session-select" class="text-[11px] font-extrabold text-ocean-800 flex items-center gap-1.5">
+            <i class="fa-regular fa-clock text-ocean-600"></i> 집결 일정 선택
+          </label>
+          <select id="att-session-select" onchange="onSessionChange()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-extrabold text-slate-800 focus:outline-none focus:border-ocean-500"></select>
+          <p id="att-session-desc" class="text-[11px] text-slate-500"></p>
+        </div>
+
+        <!-- 20/20 Completion Celebration Banner -->
+        <div id="att-complete-banner" class="hidden bg-gradient-to-r from-emerald-600 to-teal-500 text-white rounded-2xl p-4 shadow-md text-center space-y-1">
+          <p class="text-lg font-extrabold tracking-tight">🎉 20명 전원 출석체크 완료!</p>
+          <p id="att-complete-time" class="text-xs font-semibold text-emerald-50">출석완료 처리되었습니다. 안전하게 출발하세요!</p>
+        </div>
+
+        <!-- Progress & Check-in Action Card -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3.5">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs font-extrabold">
+              <span class="text-slate-700">현재 집결 현황</span>
+              <span id="att-count-text" class="text-ocean-700">0 / 20명 (0%)</span>
+            </div>
+            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+              <div id="att-progress-bar" class="h-full bg-gradient-to-r from-ocean-500 to-emerald-500 rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <button id="att-action-btn" onclick="handleAttendanceToggle()" class="w-full py-3.5 rounded-2xl font-extrabold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-2 bg-ocean-600 hover:bg-ocean-700 text-white">
+            <i class="fa-solid fa-hand"></i>
+            <span id="att-action-label">출석체크 하기</span>
+          </button>
+
+          <div id="att-demo-controls" class="hidden pt-1 flex items-center justify-between gap-2 border-t border-slate-100">
+            <span class="text-[10px] text-slate-400 font-semibold">미리보기 테스트용</span>
+            <button onclick="fillDemoAttendance()" class="text-[10px] font-bold text-ocean-700 bg-ocean-50 hover:bg-ocean-100 px-2.5 py-1 rounded-lg transition">+ 미출석 인원 19명 채우기 테스트</button>
+          </div>
+        </div>
+
+        <!-- Checked-in Members List -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-emerald-700 flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check"></i> 출석 완료 (<span id="att-present-count">0</span>명)
+            </h3>
+            <span class="text-[10px] text-slate-400">체크 시간순</span>
+          </div>
+          <div id="att-present-list" class="grid grid-cols-2 gap-2"></div>
+        </div>
+
+        <!-- Missing Members List -->
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold text-coral-600 flex items-center gap-1.5">
+              <i class="fa-solid fa-hourglass-half"></i> 미출석 (<span id="att-absent-count">20</span>명)
+            </h3>
+            <span class="text-[10px] text-slate-400">아직 출석 전</span>
+          </div>
+          <div id="att-absent-list" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Admin & Cloudflare Pages + GitHub Setup Panel -->
+        <details class="bg-slate-800 text-white rounded-2xl p-4 shadow-sm text-xs space-y-3">
+          <summary class="font-extrabold cursor-pointer flex items-center justify-between select-none">
+            <span>🛠️ 관리자 설정 · GitHub & Cloudflare Pages 연동</span>
+            <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
+          </summary>
+
+          <div class="pt-3 border-t border-slate-700 space-y-3">
+            <div class="flex items-center justify-between gap-2 bg-slate-900/60 p-3 rounded-xl">
+              <div>
+                <p class="font-extrabold text-slate-100">현재 회차 출석 초기화</p>
+                <p class="text-[10px] text-slate-400">실수로 눌렀거나 테스트 후 초기화할 때 사용</p>
+              </div>
+              <button id="att-reset-btn" onclick="handleAttendanceReset()" class="shrink-0 bg-red-500/90 hover:bg-red-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition">초기화</button>
+            </div>
+
+            <div class="bg-slate-900/60 p-3 rounded-xl space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <p class="font-extrabold text-ocean-300">Cloudflare Pages Functions 연동 방법</p>
+                <button onclick="copyPagesFunctionCode()" class="shrink-0 bg-ocean-600 hover:bg-ocean-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
+                  <i class="fa-regular fa-copy"></i> attendance.js 복사
+                </button>
+              </div>
+              <div class="bg-slate-950/70 rounded-lg p-2.5 text-[10px] font-mono text-ocean-200 leading-relaxed">
+                📁 GitHub 저장소 구조<br />
+                ├── index.html <span class="text-slate-400">(현재 이 파일)</span><br />
+                ├── logo.jpg <span class="text-slate-400">(지구별 여행자 로고)</span><br />
+                ├── tcat.jpg <span class="text-slate-400">(티캣 로고)</span><br />
+                ├── d3fa25f6e84c0a127f396a8414a07015.jpeg <span class="text-slate-400">(TTC 트윈룸 사진)</span><br />
+                └── functions/api/attendance.js <span class="text-slate-400">(복사한 코드)</span>
+              </div>
+              <ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-300 leading-relaxed">
+                <li><strong>GitHub</strong> 저장소에 위 구조대로 파일들을 업로드합니다.</li>
+                <li><strong>Cloudflare Pages</strong>에서 해당 GitHub 저장소를 연결해 배포합니다.</li>
+                <li>Cloudflare <strong>Storage & Databases → KV</strong>에서 <code>ATTENDANCE_KV</code>를 생성합니다.</li>
+                <li>배포한 Pages 프로젝트 → <strong>Settings → Bindings → Add → KV namespace</strong>에서 변수명 <code>ATTENDANCE_KV</code>를 연결 후 재배포하면 별도 주소 설정 없이 자동 연동됩니다!</li>
+              </ol>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- =========================================================
+           3. 숙소 안내 (HOTELS - REAL PHOTOS, NO PRICE INFO)
+           ========================================================= -->
+      <section id="tab-hotel" class="tab-section space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-800">🏨 확정 숙소 안내</h2>
+          <span class="text-[11px] font-bold text-ocean-700 bg-ocean-50 px-2.5 py-0.5 rounded-full">사진 클릭 시 확대</span>
+        </div>
+
+        <!-- Hotel 1: Navy Hotel Cam Ranh -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100">
+          <div class="bg-slate-800 text-white px-4 py-3 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold bg-coral-500 px-2 py-0.5 rounded-full">1일 차 · 3/18(목) 1박</span>
+              <h3 class="text-base font-extrabold mt-1">Navy Hotel Cam Ranh</h3>
+              <p class="text-[11px] text-slate-300">깜란 국제공항 인근 1박 휴식 숙소 (★4.0)</p>
+            </div>
+            <i class="fa-solid fa-hotel text-2xl text-white/30"></i>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5">
+            <div onclick="openLightbox('https://pix10.agoda.net/hotelImages/5500427/0/bd3f3e3d6450bd3997f1edd4b9e78016.jpeg?ce=2&s=414x232&ar=16x9', 'Navy Hotel Cam Ranh · 실제 호텔 외관')" class="cursor-pointer relative h-32 rounded-xl overflow-hidden bg-slate-200 group">
+              <img src="https://pix10.agoda.net/hotelImages/5500427/0/bd3f3e3d6450bd3997f1edd4b9e78016.jpeg?ce=2&s=414x232&ar=16x9" referrerpolicy="no-referrer" alt="Navy Hotel Cam Ranh 실제 외관" loading="lazy" onerror="handleImgError(this, '🏨', 'from-slate-600 to-slate-800')" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">호텔 외관</span>
+            </div>
+            <div onclick="openLightbox('https://q-xx.bstatic.com/xdata/images/hotel/max500/325055108.jpg?k=8d8c40ab054b83d35c91a7ee146f0f8a18037857801b4426f35ea5f10ceb360b&o=', 'Navy Hotel Cam Ranh · 실제 트윈 베드 객실')" class="cursor-pointer relative h-32 rounded-xl overflow-hidden bg-slate-200 group">
+              <img src="https://q-xx.bstatic.com/xdata/images/hotel/max500/325055108.jpg?k=8d8c40ab054b83d35c91a7ee146f0f8a18037857801b4426f35ea5f10ceb360b&o=" referrerpolicy="no-referrer" alt="Navy Hotel Cam Ranh 실제 트윈룸" loading="lazy" onerror="handleImgError(this, '🛏️', 'from-slate-500 to-slate-700')" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">트윈 베드 객실</span>
+            </div>
+          </div>
+          <div class="p-4 space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+                <p class="text-[10px] text-slate-400 font-bold">객실 구성</p>
+                <p class="font-extrabold text-slate-800 mt-0.5">트윈룸 총 10실</p>
+                <p class="text-[11px] text-slate-500">2인 1실 배정 (예약 확정)</p>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+                <p class="text-[10px] text-slate-400 font-bold">체크인 / 아웃</p>
+                <p class="font-extrabold text-slate-800 mt-0.5">3/18 23:30 입실</p>
+                <p class="text-[11px] text-slate-500">3/19 09:00 체크아웃</p>
+              </div>
+            </div>
+            <ul class="space-y-1.5 text-slate-600">
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-ocean-600 mt-0.5"></i><span>깜란 국제공항에서 전용 버스 약 15~20분 거리로 심야 도착 후 빠른 휴식에 최적</span></li>
+              <li class="flex items-start gap-2"><i class="fa-solid fa-check text-ocean-600 mt-0.5"></i><span>다음 날 오전 빈히만(DT702 해안도로)으로 바로 출발하는 효율적 거점</span></li>
+            </ul>
+            <a href="https://www.google.com/maps/search/?api=1&query=Navy+Hotel+Cam+Ranh&query_place_id=ChIJ5TyKSEmNcDERFlnGp9uP7A8" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-map-location-dot"></i> 구글 지도에서 실제 사진·위치 더보기
+            </a>
+          </div>
+        </div>
+
+        <!-- Hotel 2: TTC Resort Ninh Thuan -->
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100">
+          <div class="bg-gradient-to-r from-ocean-700 to-teal-500 text-white px-4 py-3 flex items-center justify-between">
+            <div>
+              <span class="text-[10px] font-bold bg-white/25 px-2 py-0.5 rounded-full">2~3일 차 · 3/19(금)~21(일) 2박</span>
+              <h3 class="text-base font-extrabold mt-1">TTC 리조트 닌투언</h3>
+              <p class="text-[11px] text-ocean-50">TTC Resort - Ninh Thuận (4성급 해변 리조트 · ★4.2)</p>
+            </div>
+            <i class="fa-solid fa-umbrella-beach text-2xl text-white/30"></i>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1.5">
+            <div onclick="openLightbox('https://images.trvl-media.com/lodging/67000000/66020000/66020000/66019940/4f305cdd.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill', 'TTC 리조트 닌투언 · 실제 리조트 & 수영장')" class="cursor-pointer relative h-32 rounded-xl overflow-hidden bg-slate-200 group">
+              <img src="https://images.trvl-media.com/lodging/67000000/66020000/66020000/66019940/4f305cdd.jpg?impolicy=resizecrop&rw=575&rh=575&ra=fill" referrerpolicy="no-referrer" alt="TTC 리조트 닌투언 실제 외관 및 수영장" loading="lazy" onerror="handleImgError(this, '🏖️', 'from-ocean-500 to-teal-700')" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">리조트 · 수영장</span>
+            </div>
+            <div onclick="openRoomPhotoOrOfficial('d3fa25f6e84c0a127f396a8414a07015.jpeg', 'TTC 리조트 닌투언 · 슈페리어 가든 뷰 트윈룸', 'https://ttchospitality.vn/ttc-hotel/ttc-resort-ninh-thuan')" class="cursor-pointer relative h-32 rounded-xl overflow-hidden bg-slate-200 group">
+              <img id="ttc-twin-img" src="d3fa25f6e84c0a127f396a8414a07015.jpeg" alt="TTC 리조트 닌투언 슈페리어 가든 뷰 트윈룸" loading="lazy" onerror="handleRoomFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+              <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">슈페리어 가든 뷰 트윈</span>
+            </div>
+          </div>
+          <div class="p-4 space-y-3 text-xs">
+            <div class="grid grid-cols-2 gap-2">
+              <div class="bg-ocean-50/70 rounded-xl p-2.5 border border-ocean-100">
+                <p class="text-[10px] text-ocean-700 font-bold">객실 조건</p>
+                <p class="font-extrabold text-slate-800 mt-0.5">슈페리어 가든 뷰 트윈</p>
+                <p class="text-[11px] text-slate-500">총 10실 (2인 1실 · 확정)</p>
+              </div>
+              <div class="bg-ocean-50/70 rounded-xl p-2.5 border border-ocean-100">
+                <p class="text-[10px] text-ocean-700 font-bold">체크인 / 아웃</p>
+                <p class="font-extrabold text-slate-800 mt-0.5">3/19 16:20 입실</p>
+                <p class="text-[11px] text-slate-500">3/21 10:30 체크아웃</p>
+              </div>
+            </div>
+            <div class="bg-amber-50 rounded-xl p-3 border border-amber-100 space-y-1">
+              <p class="font-extrabold text-amber-800 text-xs">✨ 투숙객 포함 혜택</p>
+              <p class="text-slate-700">• 2박 조식 뷔페 전원 포함 (07:00~10:00)</p>
+              <p class="text-slate-700">• 리조트 전용 닌추(Ninh Chữ) 해변 선베드 무료 이용</p>
+              <p class="text-slate-700">• 야외 수영장 & 대형 워터슬라이드 워터파크 무료 입장</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <a href="https://ttchospitality.vn/ttc-hotel/ttc-resort-ninh-thuan" target="_blank" rel="noopener" class="flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white font-bold py-2.5 rounded-xl transition">
+                <i class="fa-solid fa-images"></i> 공식 객실 사진
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=TTC+Resort+Ninh+Thuan&query_place_id=ChIJHdHs3b3PcDERnIG_VVwLL1Y" target="_blank" rel="noopener" class="flex items-center justify-center gap-1.5 bg-ocean-600 hover:bg-ocean-700 text-white font-bold py-2.5 rounded-xl transition">
+                <i class="fa-solid fa-map-location-dot"></i> 구글 지도 보기
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           4. 거리·동선 (INTERACTIVE LEAFLET MAP - NO NAM CUONG)
+           ========================================================= -->
+      <section id="tab-route" class="tab-section space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-800">🗺️ 전체 이동 동선 & 지도</h2>
+          <span class="text-[11px] font-bold text-ocean-700 bg-ocean-50 px-2.5 py-0.5 rounded-full">핀 클릭 시 상세정보</span>
+        </div>
+
+        <div id="route-filter-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button data-day="all" onclick="filterRouteDay('all')" class="route-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-ocean-700 text-white shadow-sm transition">전체 동선</button>
+          <button data-day="1" onclick="filterRouteDay('1')" class="route-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">Day 1 (깜란)</button>
+          <button data-day="2" onclick="filterRouteDay('2')" class="route-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">Day 2 (빈히만·항라이)</button>
+          <button data-day="3" onclick="filterRouteDay('3')" class="route-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">Day 3 (판랑)</button>
+          <button data-day="4" onclick="filterRouteDay('4')" class="route-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 transition">Day 4 (나트랑·출국)</button>
+        </div>
+
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100">
+          <div id="route-map"></div>
+          <div class="px-3.5 py-2.5 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] font-semibold text-slate-600">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-700 inline-block"></span>Day 1</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-teal-600 inline-block"></span>Day 2</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-orange-500 inline-block"></span>Day 3</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600 inline-block"></span>Day 4</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-extrabold text-ocean-800">📍 TTC 리조트 기준 주요 스팟 거리</h3>
+            <span class="text-[10px] text-slate-400">카드 클릭 시 지도 이동</span>
+          </div>
+          <div id="distance-cards-container" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           5. 베트남 주요 요리 안내 (VIETNAMESE CUISINE)
+           ========================================================= -->
+      <section id="tab-vietfood" class="tab-section space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-800">🍜 베트남 대표 요리 가이드</h2>
+          <span class="text-[11px] font-bold text-coral-600 bg-orange-50 px-2.5 py-0.5 rounded-full">주문 전 참고</span>
+        </div>
+        <div id="vietfood-container" class="grid grid-cols-1 gap-3.5"></div>
+      </section>
+
+      <!-- =========================================================
+           6. 이번 여행 식사 정보 (OUR TRIP MEALS)
+           ========================================================= -->
+      <section id="tab-ourfood" class="tab-section space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-800">🍽️ 이번 여행 식사 정보</h2>
+          <span class="text-[11px] font-bold text-ocean-700 bg-ocean-50 px-2.5 py-0.5 rounded-full">사진 클릭 시 확대</span>
+        </div>
+        <div id="ourfood-container" class="space-y-4"></div>
+      </section>
+
+      <!-- =========================================================
+           7. 베트남 모바일 입국신고서 (PAI) 작성 가이드
+           ========================================================= -->
+      <section id="tab-entry" class="tab-section space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-800">🛂 베트남 모바일 입국신고서 (PAI)</h2>
+          <span class="text-[11px] font-bold text-coral-600 bg-orange-50 px-2.5 py-0.5 rounded-full">무료 · 출발 3일 전</span>
+        </div>
+
+        <div class="bg-gradient-to-br from-ocean-800 to-teal-600 text-white rounded-2xl p-4 shadow-sm space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="bg-white/20 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">베트남 출입국관리국 공식 포털</span>
+            <span class="bg-coral-500 text-[10px] font-extrabold px-2 py-0.5 rounded-full">수수료 무료</span>
+          </div>
+          <p class="text-sm font-extrabold leading-snug">온라인 사전입국신고(PAI) 작성 후 QR코드 발급 필수</p>
+          <p class="text-[11px] text-ocean-50 leading-relaxed">
+            대한민국 여권은 <strong>45일 무비자 입국</strong>이지만, 깜란(나트랑) 공항 입국 시 온라인 사전입국신고서(PAI) 작성 후 QR코드를 제시해야 합니다.<br />
+            • <strong>작성 가능 기간:</strong> 도착일(3/18) 기준 <strong>3일(72시간) 전</strong> → <strong class="underline">2027.03.15(월) ~ 03.18(목)</strong>
+          </p>
+          <div class="flex gap-2 pt-1">
+            <a href="https://prearrival.immigration.gov.vn/" target="_blank" rel="noopener" class="flex-1 bg-white text-ocean-800 hover:bg-ocean-50 active:scale-95 font-extrabold text-xs py-2.5 rounded-xl text-center shadow-sm transition flex items-center justify-center gap-1.5">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> 공식 사이트 바로가기
+            </a>
+            <button onclick="copyTextToClipboard('https://prearrival.immigration.gov.vn/', '공식 사이트 주소가 복사되었습니다!')" class="shrink-0 bg-white/15 hover:bg-white/25 active:scale-95 text-white font-bold text-xs px-3 py-2.5 rounded-xl transition">
+              <i class="fa-regular fa-copy"></i> 주소 복사
+            </button>
+          </div>
+          <p class="text-[10px] text-amber-200 font-semibold">⚠️ 카드 결제를 요구하는 사이트는 가짜 유료 대행 사이트입니다. 반드시 .gov.vn 공식 주소만 이용하세요!</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="bg-slate-800 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">STEP 1</span>
+            <h3 class="text-sm font-extrabold text-slate-800">한국어 설정 · 보안문자 · 국적 선택</h3>
+          </div>
+          <div class="bg-slate-50 rounded-xl p-3 space-y-1.5 text-slate-700 leading-relaxed">
+            <p>1. 우측 상단 <strong>국기 아이콘</strong> 클릭 → <strong>한국어 (Korean)</strong> 선택</p>
+            <p>2. 메인 화면 파란색 버튼 <strong>[도착 전 정보 작성 및 제출]</strong> 클릭</p>
+            <p>3. <strong>CAPTCHA 보안문자</strong> 입력 *(대·소문자 정확히 구분)* → 확인</p>
+            <p>4. <strong>국적(Nationality)</strong> 선택 → <strong class="text-ocean-700">Republic of Korea (대한민국)</strong> 선택 후 다음</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="bg-ocean-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">STEP 2</span>
+              <h3 class="text-sm font-extrabold text-slate-800">승객 정보 (Passenger Info)</h3>
+            </div>
+            <span class="text-[10px] font-bold text-slate-400">여권 대조 필수</span>
+          </div>
+          <p class="text-[11px] text-ocean-700 bg-ocean-50/80 px-3 py-2 rounded-xl font-semibold">
+            📷 여권 사진(정보면)을 업로드하면 아래 항목이 자동 입력됩니다. 단, <strong>숫자 0과 알파벳 O</strong> 등 오타가 없는지 반드시 확인하세요!
+          </p>
+          <div class="divide-y divide-slate-100">
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-[10px] text-slate-400 font-bold">예상 도착일 (Expected Arrival Date)</p>
+                <p class="font-extrabold text-ocean-700 text-sm mt-0.5">18/03/2027</p>
+                <p class="text-[10px] text-slate-500">일/월/연도 (DD/MM/YYYY) 형식 선택</p>
+              </div>
+              <button onclick="copyTextToClipboard('18/03/2027', '도착일(18/03/2027)이 복사되었습니다!')" class="shrink-0 text-[10px] font-bold bg-ocean-50 text-ocean-700 border border-ocean-200 px-2.5 py-1 rounded-lg active:scale-95">COPY</button>
+            </div>
+            <div class="py-2.5">
+              <p class="text-[10px] text-slate-400 font-bold">여권 유형 (Passport Type)</p>
+              <p class="font-extrabold text-slate-800 mt-0.5">P - Popular Passport <span class="text-[11px] font-normal text-slate-500">(일반 여권)</span></p>
+            </div>
+            <div class="py-2.5">
+              <p class="text-[10px] text-slate-400 font-bold">여권 번호 / 여권 만료일 (Passport No. / Expiry Date)</p>
+              <p class="font-extrabold text-slate-800 mt-0.5">본인 여권 번호 & 만료일 (DD/MM/YYYY)</p>
+              <p class="text-[10px] text-slate-500">2027.03.18 기준 잔여 유효기간 6개월 이상 필수</p>
+            </div>
+            <div class="py-2.5">
+              <p class="text-[10px] text-slate-400 font-bold">성 (Surname) / 이름 (Given Name)</p>
+              <p class="font-extrabold text-slate-800 mt-0.5">여권 영문 성 · 이름 각각 분리 입력 <span class="text-[11px] font-normal text-slate-500">(예: HONG / GILDONG)</span></p>
+            </div>
+            <div class="py-2.5">
+              <p class="text-[10px] text-slate-400 font-bold">성별 (Gender) / 생년월일 (Date of Birth)</p>
+              <p class="font-extrabold text-slate-800 mt-0.5">Male(남) 또는 Female(여) / DD/MM/YYYY</p>
+            </div>
+            <div class="py-2.5">
+              <p class="text-[10px] text-slate-400 font-bold">국가코드 & 전화번호 (Phone Number)</p>
+              <p class="font-extrabold text-slate-800 mt-0.5">+82 선택 후 맨 앞 0 뺀 번호 <span class="text-[11px] font-normal text-slate-500">(예: 1012345678)</span></p>
+            </div>
+            <div class="py-2.5">
+              <p class="text-[10px] text-slate-400 font-bold">이메일 주소 (Email Address) ★ 매우 중요</p>
+              <p class="font-extrabold text-coral-600 mt-0.5">지금 바로 메일 확인 가능한 본인 이메일</p>
+              <p class="text-[10px] text-slate-500">마지막 단계 6자리 OTP 인증번호 & QR코드가 이 메일로 발송됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="bg-teal-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">STEP 3</span>
+            <h3 class="text-sm font-extrabold text-slate-800">비자 정보 (Visa Information)</h3>
+          </div>
+          <div class="bg-ocean-50/70 rounded-xl p-3 border border-ocean-100">
+            <p class="text-[10px] text-ocean-700 font-bold">입국 서류 / 비자 유형</p>
+            <p class="font-extrabold text-slate-800 text-sm mt-0.5">무비자 / 비자 면제 (Visa Exemption · 45일)</p>
+            <p class="text-[11px] text-slate-600 mt-1">한국 국적 45일 이내 단기 관광이므로 별도 비자 번호를 입력하지 않고 <strong>비자 면제(무비자)</strong> 상태로 다음 단계로 넘어갑니다.</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border-2 border-ocean-500/40 space-y-3 text-xs">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-coral-500 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">STEP 4</span>
+              <h3 class="text-sm font-extrabold text-slate-800">여행 & 숙소 정보 (그대로 입력!)</h3>
+            </div>
+            <span class="text-[10px] font-extrabold text-ocean-700 bg-ocean-50 px-2 py-0.5 rounded-full">버튼 눌러 복사</span>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70 space-y-2.5">
+            <p class="text-[11px] font-extrabold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-plane text-ocean-600"></i> 항공편 및 입·출국 정보
+            </p>
+            <div class="divide-y divide-slate-200/70">
+              <div class="py-2">
+                <p class="text-[10px] text-slate-400 font-bold">출발 국가 / 출발지 (Country of Departure)</p>
+                <p class="font-extrabold text-slate-800 mt-0.5">Republic of Korea (South Korea)</p>
+              </div>
+              <div class="py-2">
+                <p class="text-[10px] text-slate-400 font-bold">여행 목적 (Purpose of Travel) / 이동 수단 (Mode of Transport)</p>
+                <p class="font-extrabold text-slate-800 mt-0.5">Tourism (관광) / Air (비행기·항공)</p>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-[10px] text-slate-400 font-bold">항공편 코드 (Flight Number) ★ 오타 주의</p>
+                  <p class="font-extrabold text-coral-600 text-sm mt-0.5">RS115 <span class="text-[11px] font-bold text-slate-500">(또는 RS0115 · 예약서 표기 대조)</span></p>
+                  <p class="text-[10px] text-slate-500">공백 없이 항공사코드+숫자만 입력 (에어서울)</p>
+                </div>
+                <button onclick="copyTextToClipboard('RS115', '항공편 코드(RS115)가 복사되었습니다!')" class="shrink-0 text-[10px] font-bold bg-white text-coral-600 border border-orange-200 px-2.5 py-1 rounded-lg active:scale-95">COPY</button>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-[10px] text-slate-400 font-bold">입국 공항 / 국경 검문소 (Port of Entry)</p>
+                  <p class="font-extrabold text-ocean-700 mt-0.5">Cam Ranh International Airport (CXR)</p>
+                  <p class="text-[10px] text-slate-500">항공편 입력 시 자동 지정 (깜란 국제공항)</p>
+                </div>
+                <button onclick="copyTextToClipboard('Cam Ranh International Airport', '입국 공항명이 복사되었습니다!')" class="shrink-0 text-[10px] font-bold bg-white text-ocean-700 border border-ocean-200 px-2.5 py-1 rounded-lg active:scale-95">COPY</button>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-[10px] text-slate-400 font-bold">베트남 출국 예정일 (Expected Departure Date)</p>
+                  <p class="font-extrabold text-ocean-700 text-sm mt-0.5">21/03/2027</p>
+                  <p class="text-[10px] text-slate-500">귀국편: 에어부산 BX0104 (3/21 밤 21:40 출발)</p>
+                </div>
+                <button onclick="copyTextToClipboard('21/03/2027', '출국 예정일(21/03/2027)이 복사되었습니다!')" class="shrink-0 text-[10px] font-bold bg-white text-ocean-700 border border-ocean-200 px-2.5 py-1 rounded-lg active:scale-95">COPY</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-ocean-50/60 rounded-xl p-3 border border-ocean-200/80 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <p class="text-[11px] font-extrabold text-ocean-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-hotel text-ocean-600"></i> 베트남 첫날 숙소 정보 (3/18 투숙)
+              </p>
+              <span class="text-[10px] font-bold bg-ocean-600 text-white px-2 py-0.5 rounded-full">첫날 숙소 기준 입력</span>
+            </div>
+            <div class="divide-y divide-ocean-200/60">
+              <div class="py-2">
+                <p class="text-[10px] text-slate-500 font-bold">숙박 유형 (Type of Accommodation)</p>
+                <p class="font-extrabold text-slate-800 mt-0.5">Hotel (호텔)</p>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-[10px] text-slate-500 font-bold">호텔 위치 주/시 (Province / City)</p>
+                  <p class="font-extrabold text-ocean-800 mt-0.5">Khanh Hoa <span class="text-[11px] font-normal text-slate-500">(카인호아성)</span></p>
+                </div>
+                <button onclick="copyTextToClipboard('Khanh Hoa', 'Khanh Hoa가 복사되었습니다!')" class="shrink-0 text-[10px] font-bold bg-white text-ocean-700 border border-ocean-200 px-2.5 py-1 rounded-lg active:scale-95">COPY</button>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-[10px] text-slate-500 font-bold">호텔 구역/코뮌 (Ward / Commune)</p>
+                  <p class="font-extrabold text-ocean-800 mt-0.5">Bac Cam Ranh Ward</p>
+                  <p class="text-[10px] text-slate-500">목록에 구 행정구역만 보일 경우 <strong>Cam Nghia</strong> 또는 <strong>Cam Ranh</strong> 선택</p>
+                </div>
+                <button onclick="copyTextToClipboard('Bac Cam Ranh Ward', '구역명이 복사되었습니다!')" class="shrink-0 text-[10px] font-bold bg-white text-ocean-700 border border-ocean-200 px-2.5 py-1 rounded-lg active:scale-95">COPY</button>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[10px] text-slate-500 font-bold">숙소명 (Hotel Name)</p>
+                  <p class="font-extrabold text-slate-900 mt-0.5 break-all">Navy Hotel Cam Ranh</p>
+                </div>
+                <button onclick="copyTextToClipboard('Navy Hotel Cam Ranh', '호텔명이 복사되었습니다!')" class="shrink-0 text-[10px] font-bold bg-white text-ocean-700 border border-ocean-200 px-2.5 py-1 rounded-lg active:scale-95">COPY</button>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <p class="text-[10px] text-slate-500 font-bold">숙소 상세 주소 (Accommodation Address · OTHER 선택 후 입력)</p>
+                  <p class="font-extrabold text-slate-900 mt-0.5 leading-snug break-words">Navy Hotel Cam Ranh, 02A Nguyen Chi Thanh, Bac Cam Ranh Ward, Khanh Hoa Province, Vietnam</p>
+                </div>
+                <button onclick="copyTextToClipboard('Navy Hotel Cam Ranh, 02A Nguyen Chi Thanh, Bac Cam Ranh Ward, Khanh Hoa Province, Vietnam', '첫날 숙소 영문 주소가 복사되었습니다!')" class="shrink-0 text-[10px] font-bold bg-ocean-600 text-white px-2.5 py-1.5 rounded-lg active:scale-95">주소 COPY</button>
+              </div>
+              <div class="py-2 flex items-center justify-between gap-2">
+                <div>
+                  <p class="text-[10px] text-slate-500 font-bold">숙소 전화번호 (Hotel Phone · 필요 시)</p>
+                  <p class="font-extrabold text-slate-800 mt-0.5">+84 258 626 9988</p>
+                </div>
+                <button onclick="copyTextToClipboard('+84 258 626 9988', '호텔 전화번호가 복사되었습니다!')" class="shrink-0 text-[10px] font-bold bg-white text-ocean-700 border border-ocean-200 px-2.5 py-1 rounded-lg active:scale-95">COPY</button>
+              </div>
+              <div class="py-2">
+                <p class="text-[10px] text-slate-500 font-bold">직장 정보 (Occupation · 선택 항목)</p>
+                <p class="font-extrabold text-slate-800 mt-0.5">비워두거나 NONE / OFFICE WORKER 입력</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/70 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[11px] font-extrabold text-slate-700">🏖️ 참고: 2~3일 차 메인 리조트 영문 주소 (3/19~21)</p>
+              <button onclick="copyTextToClipboard('TTC Resort Ninh Thuan, Yen Ninh Street, Ninh Chu Ward, Khanh Hoa Province, Vietnam', 'TTC 리조트 영문 주소가 복사되었습니다!')" class="shrink-0 text-[10px] font-bold bg-white text-slate-700 border border-slate-300 px-2 py-0.5 rounded-md active:scale-95">COPY</button>
+            </div>
+            <p class="text-[11px] text-slate-600 leading-relaxed">
+              <strong>TTC Resort Ninh Thuan</strong><br />
+              Yen Ninh Street, Ninh Chu Ward, Khanh Hoa Province, Vietnam<br />
+              Tel: +84 259 3874 047
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5 text-xs">
+          <div class="flex items-center gap-2">
+            <span class="bg-indigo-600 text-white text-[10px] font-extrabold px-2 py-0.5 rounded-full">STEP 5</span>
+            <h3 class="text-sm font-extrabold text-slate-800">이메일 OTP 인증 & QR코드 저장</h3>
+          </div>
+          <div class="space-y-2 text-slate-700 leading-relaxed">
+            <p>1. 입력한 <strong>여권번호 · 영문 성명 · 항공편명(RS115) · 도착일(18/03/2027)</strong>을 최종 확인 후 <strong>[제출]</strong> 클릭</p>
+            <p>2. 입력한 이메일로 즉시 도착한 <strong>6자리 인증번호(OTP)</strong>를 화면에 입력해 인증 완료</p>
+            <p>3. 화면과 이메일로 발급된 <strong>입국용 QR코드</strong>를 스마트폰 갤러리에 <strong>스크린샷/PDF 저장</strong></p>
+          </div>
+        </div>
+
+        <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200 space-y-2 text-xs">
+          <h3 class="font-extrabold text-amber-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-triangle-exclamation text-amber-600"></i> 깜란 공항 도착 & 한국 귀국 팁
+          </h3>
+          <ul class="space-y-1.5 text-amber-900/90 leading-relaxed">
+            <li>• <strong>깜란 공항(23:00 도착):</strong> 현지 공항 와이파이가 불안정할 수 있으니 <strong>반드시 한국 출발 전 QR코드를 캡처 저장</strong>해 두고, 입국 심사대에서 여권과 함께 보여주세요.</li>
+            <li>• <strong>입국 후 미팅:</strong> 수하물 수취 후 출구로 나오면 <strong>'지구별 여행자' 피켓</strong>을 든 전용 버스 기사와 합류합니다.</li>
+            <li>• <strong>한국 귀국 시(3/22 새벽):</strong> 면세 한도(USD 800) 초과 물품이 있는 경우에만 <strong>'여행자 세관신고' 앱</strong>으로 모바일 신고하며, 일반 무신고자는 신고서 없이 바로 통과합니다.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           8. 현지 필요 예산 · 환율 계산기 · 물가 (BUDGET & EXCHANGE)
+           ========================================================= -->
+      <section id="tab-budget" class="tab-section space-y-4">
+        <h2 class="text-base font-extrabold text-slate-800">💰 확정 회비 · 환율 계산기 · 물가</h2>
+
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl p-4 shadow-md space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-arrows-rotate text-ocean-400"></i> 베트남 동(VND) ↔ 원화(KRW) 계산기
+            </h3>
+            <span class="text-[10px] bg-white/15 px-2 py-0.5 rounded-full text-ocean-100">기준: 1,000₫ ≈ 55원</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="text-[10px] text-slate-300 font-bold block mb-1">베트남 동 (VND)</label>
+              <input id="input-vnd" type="number" inputmode="numeric" value="100000" oninput="calcFromVnd()" class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-sm font-extrabold text-white focus:outline-none focus:border-ocean-400" placeholder="동 입력" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-300 font-bold block mb-1">대한민국 원 (KRW)</label>
+              <input id="input-krw" type="number" inputmode="numeric" value="5500" oninput="calcFromKrw()" class="w-full bg-white/10 border border-white/20 rounded-xl px-3 py-2 text-sm font-extrabold text-ocean-300 focus:outline-none focus:border-ocean-400" placeholder="원 입력" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            <button onclick="setVnd(50000)" class="text-[11px] bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg font-bold">5만동</button>
+            <button onclick="setVnd(100000)" class="text-[11px] bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg font-bold">10만동</button>
+            <button onclick="setVnd(500000)" class="text-[11px] bg-white/10 hover:bg-white/20 px-2.5 py-1 rounded-lg font-bold">50만동</button>
+            <button onclick="setVnd(560000)" class="text-[11px] bg-coral-500/80 hover:bg-coral-500 px-2.5 py-1 rounded-lg font-bold">스파 56만동</button>
+            <button onclick="setVnd(1800000)" class="text-[11px] bg-ocean-600 hover:bg-ocean-500 px-2.5 py-1 rounded-lg font-bold">공금 180만동</button>
+          </div>
+          <p class="text-[11px] text-slate-300">💡 암산 꿀팁: 베트남 동에서 <strong>0 하나 빼고 반으로 나누면</strong> 대략 한화 금액! (예: 100,000동 → 10,000 → 약 5,000~5,500원)</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3 text-xs">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-extrabold text-slate-800">💳 1인당 여행 공금 안내 (항공권 제외)</h3>
+            <span class="text-[10px] font-extrabold bg-ocean-100 text-ocean-800 px-2 py-0.5 rounded-full">잔액 1/N 전액 환불</span>
+          </div>
+
+          <div class="bg-ocean-50/70 rounded-xl p-3 border border-ocean-100 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-ocean-800">① 출발 전 선회비 (계좌 입금)</span>
+              <span class="text-sm font-extrabold text-ocean-700">200,000원</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">• 포함: 전 일정 3박 숙박(조식·워터파크 포함), 전용 대형 버스, 기사 숙식·팁, 빈히만 30인승 단독 유리보트·스노클링, 3/19·20 점심 2회, 항라이(전동카)·참 탑 입장권, 여행자 보험</p>
+            <p class="text-[11px] text-ocean-700 font-semibold">※ 결제 후 남는 차액은 현지 공동경비로 이월해 투명하게 합산 정산합니다.</p>
+          </div>
+
+          <div class="bg-orange-50/70 rounded-xl p-3 border border-orange-100 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-coral-600">② 현지 갹출 공동경비 (현금 지참)</span>
+              <span class="text-sm font-extrabold text-coral-600">1,800,000 VND</span>
+            </div>
+            <p class="text-slate-600 leading-relaxed">• 한화 약 10만 원 상당 (가급적 50만 동권 고액권 지참)</p>
+            <p class="text-slate-600 leading-relaxed">• 사용: 3/19 바비큐 만찬, 3/20 라이브 랍스터 10마리 해산물 만찬, 주류·음료, 식후 복귀 그랩 택시비, 기사 매너팁, 보트 간식 등 공동 지출 일체</p>
+            <p class="text-[11px] text-coral-600 font-semibold">※ 투어 종료 후 남는 잔액은 마지막 날 현장에서 1/N 현금 환불! (예상 환급 약 35~40만 동)</p>
+          </div>
+
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-100 space-y-1.5">
+            <p class="font-extrabold text-slate-800">③ 개별 준비 경비 (각자 지출)</p>
+            <div class="flex justify-between text-slate-600"><span>• 3/21 나트랑 시내 자유 식사·카페</span><span class="font-bold text-slate-800">4~5만 원 (70~90만 동)</span></div>
+            <div class="flex justify-between text-slate-600"><span>• 3/21 코코 스파 90분+샤워 (선택)</span><span class="font-bold text-slate-800">약 3만 원 (560,000동)</span></div>
+            <div class="pt-1 border-t border-slate-200 text-[11px] text-slate-600">
+              💡 <strong>추천 환전액:</strong> 공금(180만 동) + 마지막 날 식비·스파·쇼핑비를 합쳐 <strong>1인당 300만~350만 동(약 16~19만 원)</strong> 준비 권장! (트래블월렛·트래블로그 카드 + 현지 ATM 출금도 매우 편리합니다.)
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5 text-xs">
+          <h3 class="text-sm font-extrabold text-slate-800">🏷️ 베트남 현지 주요 물가 참고표</h3>
+          <div class="divide-y divide-slate-100">
+            <div class="py-2 flex justify-between"><span>생수 500ml (편의점/마트)</span><span class="font-bold text-slate-700">6,000 ~ 10,000₫ (약 350~550원)</span></div>
+            <div class="py-2 flex justify-between"><span>로컬 맥주 1캔/병 (사이공·타이거)</span><span class="font-bold text-slate-700">15,000 ~ 25,000₫ (약 800~1,400원)</span></div>
+            <div class="py-2 flex justify-between"><span>베트남 연유커피 / 코코넛커피</span><span class="font-bold text-slate-700">35,000 ~ 65,000₫ (약 2,000~3,500원)</span></div>
+            <div class="py-2 flex justify-between"><span>로컬 쌀국수 / 반미 / 분짜</span><span class="font-bold text-slate-700">40,000 ~ 75,000₫ (약 2,200~4,100원)</span></div>
+            <div class="py-2 flex justify-between"><span>판랑 시내 ↔ 리조트 그랩 4인승</span><span class="font-bold text-slate-700">60,000 ~ 80,000₫ (약 3,300~4,400원)</span></div>
+            <div class="py-2 flex justify-between"><span>전신 마사지 90분 (코코 스파 기준)</span><span class="font-bold text-slate-700">560,000₫ (약 30,800원)</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           9. 베트남 쇼핑 리스트 (SHOPPING LIST)
+           ========================================================= -->
+      <section id="tab-shopping" class="tab-section space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-800">🛍️ 베트남 필수 쇼핑 리스트</h2>
+          <span class="text-[11px] font-bold text-ocean-700 bg-ocean-50 px-2.5 py-0.5 rounded-full">사진 클릭 시 확대</span>
+        </div>
+        <div class="bg-ocean-50/70 rounded-2xl p-3 border border-ocean-100 text-[11px] text-ocean-900 flex items-center gap-2">
+          <i class="fa-solid fa-bag-shopping text-ocean-600 text-sm"></i>
+          <span>4일 차 <strong>롯데마트 나트랑점(정찰제)</strong>과 <strong>담 시장(흥정 필수)</strong>에서 인기 품목을 한눈에 확인하고 담아보세요!</span>
+        </div>
+        <div id="shopping-container" class="space-y-4"></div>
+      </section>
+
+      <!-- =========================================================
+           10. 준비물 체크리스트 (CHECKLIST WITH LOCALSTORAGE)
+           ========================================================= -->
+      <section id="tab-checklist" class="tab-section space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-800">✅ 여행 준비물 체크리스트</h2>
+          <button onclick="resetChecklist()" class="text-[11px] font-bold text-slate-500 hover:text-red-500 bg-white border border-slate-200 px-2.5 py-1 rounded-lg transition">초기화</button>
+        </div>
+
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2">
+          <div class="flex justify-between items-center text-xs font-extrabold">
+            <span class="text-slate-700">준비 진행률</span>
+            <span id="checklist-progress-text" class="text-ocean-600">0 / 0 완료 (0%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div id="checklist-progress-bar" class="h-full bg-gradient-to-r from-ocean-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <div id="checklist-container" class="space-y-3"></div>
+      </section>
+
+      <!-- =========================================================
+           11. 간단한 베트남 인사말 & 회화 (PHRASEBOOK WITH TTS)
+           ========================================================= -->
+      <section id="tab-phrase" class="tab-section space-y-4">
+        <div class="flex items-center justify-between">
+          <h2 class="text-base font-extrabold text-slate-800">🗣️ 실전 베트남어 회화</h2>
+          <span class="text-[11px] font-bold text-ocean-700 bg-ocean-50 px-2.5 py-0.5 rounded-full">🔊 버튼으로 발음 듣기</span>
+        </div>
+        <div id="phrase-container" class="space-y-2.5"></div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 px-4 text-[11px] text-slate-400 border-t border-slate-200/70 bg-white">
+      지구별 여행자 · 2027 베트남 빈히만·판랑·나트랑 3박 5일 가이드
+    </footer>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900/90 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-all duration-300">
+    복사되었습니다!
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="fixed inset-0 z-50 bg-slate-950/90 hidden items-center justify-center p-4">
+    <div class="relative max-w-md w-full space-y-2" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" class="absolute -top-10 right-0 text-white/80 hover:text-white text-2xl px-2">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <img id="lightbox-img" src="" referrerpolicy="no-referrer" alt="확대 사진" class="w-full max-h-[75vh] object-contain rounded-2xl shadow-2xl bg-slate-900" />
+      <p id="lightbox-caption" class="text-center text-white text-xs font-bold"></p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MAIN JAVASCRIPT LOGIC
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 1. UTILITIES (TOAST, CLIPBOARD, LIGHTBOX, IMAGE FALLBACK)
+    // =========================================================
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2400);
+    }
+
+    function copyTextToClipboard(text, successMsg = '클립보드에 복사되었습니다!') {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      } catch (e) {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.focus();
+        textarea.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast(ok ? successMsg : '복사에 실패했습니다. 다시 시도해 주세요.');
+      } catch (e) {
+        showToast('복사 중 오류가 발생했습니다.');
+      }
+    }
+
+    function handleImgError(img, emoji, gradientClass) {
+      const parent = img.parentElement;
+      if (!parent) return;
+      img.style.display = 'none';
+      const fallback = document.createElement('div');
+      fallback.className = `w-full h-full flex items-center justify-center bg-gradient-to-br ${gradientClass} text-3xl`;
+      fallback.textContent = emoji;
+      parent.insertBefore(fallback, parent.firstChild);
+    }
+
+    function handleRoomFallback(img) {
+      const parent = img.parentElement;
+      if (!parent) return;
+      img.dataset.missing = 'true';
+      img.style.display = 'none';
+      const fallback = document.createElement('div');
+      fallback.className = 'w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-teal-600 to-ocean-800 text-white p-2 text-center';
+      fallback.innerHTML = '<i class="fa-solid fa-bed text-xl mb-1 opacity-90"></i><span class="text-[10px] font-extrabold leading-tight">공식 객실 사진 보기<br/>(터치 시 이동)</span>';
+      parent.insertBefore(fallback, parent.firstChild);
+    }
+
+    function openRoomPhotoOrOfficial(src, caption, officialUrl) {
+      const img = document.getElementById('ttc-twin-img');
+      if (img && img.dataset.missing === 'true') {
+        window.open(officialUrl, '_blank', 'noopener');
+      } else {
+        openLightbox(src, caption);
+      }
+    }
+
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightbox-modal');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function mapsUrl(query) {
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // =========================================================
+    // 2. TAB NAVIGATION
+    // =========================================================
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+      const targetSec = document.getElementById('tab-' + tabId);
+      if (targetSec) targetSec.classList.add('active');
+
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.className = 'tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-white text-ocean-800 shadow-sm';
+          btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        } else {
+          btn.className = 'tab-btn shrink-0 px-3.5 py-1.5 rounded-full text-xs font-semibold transition bg-white/15 text-white hover:bg-white/25';
+        }
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (tabId === 'route') {
+        setTimeout(() => {
+          initRouteMap();
+          if (routeMap) {
+            routeMap.invalidateSize();
+            filterRouteDay(currentRouteDay);
+          }
+        }, 120);
+      }
+
+      if (tabId === 'attendance') {
+        fetchAttendance(false);
+        startAttendancePolling();
+      } else {
+        stopAttendancePolling();
+      }
+    }
+
+    // =========================================================
+    // 3. SCHEDULE DATA & RENDERING (DAILY + FULL COPY & MAPS)
+    // =========================================================
+    const SCHEDULE_DAYS = [
+      {
+        day: 1,
+        date: '3월 18일 (목)',
+        title: '인천 출발 → 깜란 공항 도착',
+        badge: 'bg-slate-700',
+        items: [
+          { time: '19:20', title: '인천국제공항 출발 (에어서울 RS0115)', desc: '출발 2시간 30분 전 수속 권장 · 모바일 사전입국신고 QR 준비', place: 'Incheon International Airport', placeLabel: '인천국제공항' },
+          { time: '23:00', title: '깜란 국제공항 도착 및 입국 수속', desc: '베트남 현지 시각 (한국보다 2시간 느림) · 수하물 수취 후 출구 미팅', place: 'Cam Ranh International Airport', placeLabel: '깜란 국제공항' },
+          { time: '23:30', title: '전용 대형 버스 탑승 → 호텔 체크인', desc: 'Navy Hotel Cam Ranh 이동 및 1박 휴식 (2인 1실 트윈)', place: 'Navy Hotel Cam Ranh', placeLabel: 'Navy Hotel Cam Ranh' }
+        ]
+      },
+      {
+        day: 2,
+        date: '3월 19일 (금)',
+        title: '빈히만 단독 보트 스노클링 · 항라이 · 리조트',
+        badge: 'bg-ocean-600',
+        items: [
+          { time: '09:00', title: '호텔 체크아웃 및 출발 (DT702 해안도로)', desc: '베트남 대표 해안 절경 도로 드라이브 (09:35~10:00 휴게소 커피 타임)', place: 'DT702 Coastal Road Vinh Hy', placeLabel: 'DT702 해안도로' },
+          { time: '10:50', title: '빈히만 30인승 단독 유리바닥 보트 & 스노클링', desc: '돌고래 곶·제비 동굴·거북이 섬 유람(30분) + 산호초 스노클링(60분)', place: 'Vinh Hy Bay', placeLabel: '빈히만 선착장' },
+          { time: '13:00', title: '바이꼭 해상 가두리 식당 점심 (MENU 01 확정)', desc: '모둠 바다달팽이·파기름 굴구이·조개찜·오징어찜·타이거새우 맥주찜·해산물 전골 등 9코스', place: 'Bai Coc Vinh Hy', placeLabel: '바이꼭 해상 식당' },
+          { time: '14:45', title: '항라이(Hang Rái · 바다 위의 화성) 탐방', desc: '수백만 년 된 고대 산호 화석 절벽과 계단식 암반 산책 (왕복 전동카 포함)', place: 'Hang Rai Ninh Thuan', placeLabel: '항라이' },
+          { time: '16:20', title: 'TTC 리조트 닌투언 체크인 & 자유 휴식', desc: '전용 해변·야외 수영장·워터파크 자유 이용', place: 'TTC Resort Ninh Thuan', placeLabel: 'TTC 리조트 닌투언' },
+          { time: '18:30', title: '판랑 로컬 바비큐 맛집 저녁 만찬', desc: '전용 버스 하차 후 식사 (식후 그랩 택시로 리조트 복귀)', place: 'Quán Nướng Số 1 Go! Ninh Thuận', placeLabel: 'Quán Nướng Số 1 GO!' }
+        ]
+      },
+      {
+        day: 3,
+        date: '3월 20일 (토)',
+        title: '참파 유적 · 사원 탐방 · 호캉스 · 랍스터 만찬',
+        badge: 'bg-coral-500',
+        items: [
+          { time: '08:00', title: '리조트 조식 뷔페 & 여유로운 아침', desc: '08:00~10:00 조식 후 10:30 로비 집결 출발', place: 'TTC Resort Ninh Thuan', placeLabel: 'TTC 리조트' },
+          { time: '10:50', title: '포클롱 가라이 참 탑(Po Klong Garai Tower)', desc: '13세기 참파 왕국 붉은 벽돌 사원 유적지 & 판랑 시내 전망 (입장권 포함)', place: 'Po Klong Garai Temple', placeLabel: '포클롱 가라이 참 탑' },
+          { time: '12:25', title: '쭝선 꼬뜨 사원(Trùng Sơn Cổ Tự)', desc: '다총 산 자연 바위 지형에 세워진 계단식 불교 사찰 & 해안 파노라마 뷰', place: 'Trung Son Co Tu Temple', placeLabel: '쭝선 꼬뜨 사원' },
+          { time: '14:00', title: '판랑 현지식 맛집 Lộc Ký 점심 (SET MENU 02 확정)', desc: '삼겹살 구이·새콤달콤 오징어볶음·새우조림·뚝배기 생선조림·새우 단호박국·뚝배기밥 등 9코스', place: 'Com Nieu Loc Ky Phan Rang', placeLabel: 'Lộc Ký 식당' },
+          { time: '15:30', title: '리조트 복귀 & 오후 자유 호캉스 (3시간)', desc: '닌추 전용 해변 선베드, 수영장, 워터파크 여유롭게 즐기기', place: 'TTC Resort Ninh Thuan', placeLabel: 'TTC 리조트 닌투언' },
+          { time: '18:30', title: '판랑 해산물 전문점 라이브 랍스터 만찬', desc: '라이브 랍스터 10마리 + 해산물·볶음밥 + 주류 (식후 그랩 복귀)', place: 'Hải Sản Lộc Quý Cang Ninh Chử', placeLabel: 'Lộc Quý Cang 해산물' }
+        ]
+      },
+      {
+        day: 4,
+        date: '3월 21일 (일)',
+        title: '나트랑 시내 자유 탐방 · 쇼핑 · 선택 스파 · 귀국',
+        badge: 'bg-indigo-600',
+        items: [
+          { time: '08:00', title: '리조트 조식 뷔페 및 체크아웃 준비', desc: '10:30 체크아웃 후 캐리어 전원 버스 적재 → 나트랑 시내 출발', place: 'TTC Resort Ninh Thuan', placeLabel: 'TTC 리조트' },
+          { time: '12:15', title: '나트랑 담 시장 도착 & 자유시간 (4시간 15분)', desc: '3~5인 소그룹 자유 점심·카페(콩카페·안카페)·포나가르/대성당·기념품 쇼핑', place: 'Dam Market Nha Trang', placeLabel: '나트랑 담 시장' },
+          { time: '16:30', title: '롯데마트 나트랑점 전원 집결 & 출발', desc: '기념품 쇼핑 마무리 후 전용 버스 탑승 → 깜란 방면 이동', place: 'Lotte Mart Nha Trang', placeLabel: '롯데마트 나트랑점' },
+          { time: '16:50', title: '[선택] 깜란 코코 스파 90분 마사지 & 샤워', desc: '희망자 90분 힐링 마사지 & 샤워 (미이용자는 인근 식사·휴식)', place: 'COCO SPA Golden Bay Cam Lam', placeLabel: '코코 스파 (깜란)' },
+          { time: '19:35', title: '깜란 국제공항 도착 & 출국 수속', desc: '21:40 에어부산 BX0104 출발 → 3/22(월) 04:40 인천공항 도착', place: 'Cam Ranh International Airport', placeLabel: '깜란 국제공항' }
+        ]
+      }
+    ];
+
+    function renderSchedule() {
+      const container = document.getElementById('schedule-container');
+      container.innerHTML = SCHEDULE_DAYS.map(d => `
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100">
+          <div class="${d.badge} text-white px-4 py-3 flex items-center justify-between gap-2">
+            <div>
+              <span class="text-[10px] font-bold bg-white/20 px-2 py-0.5 rounded-full">DAY ${d.day} · ${d.date}</span>
+              <h3 class="text-sm font-extrabold mt-1 leading-snug">${d.title}</h3>
+            </div>
+            <button onclick="copyDaySchedule(${d.day})" class="shrink-0 bg-white/20 hover:bg-white/30 active:scale-95 text-white text-[11px] font-bold px-2.5 py-1.5 rounded-lg transition flex items-center gap-1">
+              <i class="fa-regular fa-copy"></i> COPY
+            </button>
+          </div>
+          <div class="p-4 divide-y divide-slate-100">
+            ${d.items.map(it => `
+              <div class="py-3 first:pt-0 last:pb-0 flex gap-3">
+                <div class="w-11 shrink-0 pt-0.5">
+                  <span class="text-xs font-extrabold text-ocean-700">${it.time}</span>
+                </div>
+                <div class="flex-1 min-w-0 space-y-1">
+                  <p class="text-xs font-extrabold text-slate-800 leading-snug">${it.title}</p>
+                  <p class="text-[11px] text-slate-500 leading-relaxed">${it.desc}</p>
+                  <a href="${mapsUrl(it.place)}" target="_blank" rel="noopener" class="inline-flex items-center gap-1 text-[10px] font-bold text-ocean-700 bg-ocean-50 hover:bg-ocean-100 border border-ocean-200/70 px-2 py-0.5 rounded-full transition">
+                    <i class="fa-solid fa-location-dot"></i> ${it.placeLabel}
+                  </a>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function formatDayText(d) {
+      const lines = [`[DAY ${d.day} · ${d.date}] ${d.title}`];
+      d.items.forEach(it => lines.push(`- ${it.time} ${it.title} (${it.desc})`));
+      return lines.join('\n');
+    }
+
+    function copyDaySchedule(dayNum) {
+      const d = SCHEDULE_DAYS.find(x => x.day === dayNum);
+      if (!d) return;
+      copyTextToClipboard(formatDayText(d), `DAY ${dayNum} 일정이 복사되었습니다!`);
+    }
+
+    function copyAllSchedule() {
+      const header = '[2027 지구별여행자 정기해외여행] 베트남 빈히만 · 판랑 · 나트랑 (3/18~3/22)\n\n';
+      const body = SCHEDULE_DAYS.map(formatDayText).join('\n\n');
+      copyTextToClipboard(header + body, '전체 3박 5일 일정이 복사되었습니다!');
+    }
+
+    // =========================================================
+    // 4. INTERACTIVE ROUTE MAP (LEAFLET.JS - NO NAM CUONG)
+    // =========================================================
+    const ROUTE_STOPS = [
+      { id: 'cxr', day: 1, num: 1, name: '깜란 국제공항 (CXR)', coords: [11.9982, 109.2194], color: '#334155', dist: 'TTC 리조트에서 약 62km (1시간 15분)', note: '3/18 입국 · 3/21 귀국 출국', query: 'Cam Ranh International Airport' },
+      { id: 'navy', day: 1, num: 2, name: 'Navy Hotel Cam Ranh', coords: [11.9212, 109.1592], color: '#334155', dist: '깜란 공항에서 약 15~20분', note: 'Day 1 숙박 (1박)', query: 'Navy Hotel Cam Ranh' },
+      { id: 'vinhhy', day: 2, num: 3, name: '빈히만 선착장 (Vĩnh Hy Bay)', coords: [11.7192, 109.1986], color: '#0d9488', dist: 'TTC 리조트에서 약 36km (50분)', note: '30인승 단독 유리보트 · 스노클링 · 해상 식당', query: 'Vinh Hy Bay' },
+      { id: 'hangrai', day: 2, num: 4, name: '항라이 (Hang Rái)', coords: [11.6821, 109.1924], color: '#0d9488', dist: 'TTC 리조트에서 약 30km (40분)', note: '고대 산호 화석 절벽 (전동카 이동)', query: 'Hang Rai Ninh Thuan' },
+      { id: 'ttc', day: 2, num: 5, name: 'TTC 리조트 닌투언 (메인 숙소)', coords: [11.5768, 109.0279], color: '#0f766e', dist: '기준점 (판랑 닌추 해변)', note: 'Day 2~3 숙박 (2박 · 조식·워터파크 포함)', query: 'TTC Resort Ninh Thuan' },
+      { id: 'bbq', day: 2, num: 6, name: 'Quán Nướng Số 1 GO! (바비큐)', coords: [11.5653, 108.9958], color: '#0d9488', dist: 'TTC 리조트에서 약 4.5km (차량 10분 · 그랩 약 7만동)', note: 'Day 2 저녁 판랑 로컬 숯불 바비큐', query: 'Quán Nướng Số 1 Go! Ninh Thuận' },
+      { id: 'poklong', day: 3, num: 7, name: '포클롱 가라이 참 탑', coords: [11.5994, 108.9477], color: '#f97316', dist: 'TTC 리조트에서 약 10km (차량 20분)', note: 'Day 3 오전 참파 왕국 사원 유적', query: 'Po Klong Garai Temple' },
+      { id: 'trungson', day: 3, num: 8, name: '쭝선 꼬뜨 사원', coords: [11.5881, 109.0432], color: '#f97316', dist: 'TTC 리조트에서 약 3.5km (차량 8분)', note: 'Day 3 계단식 불교 사찰 & 해안 전망', query: 'Trung Son Co Tu Temple' },
+      { id: 'locky', day: 3, num: 9, name: 'Lộc Ký 식당 (판랑 현지식)', coords: [11.5678, 108.9912], color: '#f97316', dist: 'TTC 리조트에서 약 5km (차량 10분)', note: 'Day 3 점심 SET MENU 02 확정', query: 'Com Nieu Loc Ky Phan Rang' },
+      { id: 'seafood', day: 3, num: 10, name: 'Lộc Quý Cang (랍스터 해산물)', coords: [11.5865, 109.0375], color: '#f97316', dist: 'TTC 리조트에서 약 2.5km (차량 6분 · 그랩 약 5만동)', note: 'Day 3 저녁 라이브 랍스터 10마리 만찬', query: 'Hải Sản Lộc Quý Cang Ninh Chử' },
+      { id: 'dam', day: 4, num: 11, name: '나트랑 담 시장 & 시내', coords: [12.2564, 109.1917], color: '#4f46e5', dist: 'TTC 리조트에서 약 100km (1시간 45분)', note: 'Day 4 나트랑 자유시간 출발지', query: 'Dam Market Nha Trang' },
+      { id: 'lotte', day: 4, num: 12, name: '롯데마트 나트랑점', coords: [12.2508, 109.1795], color: '#4f46e5', dist: '담 시장에서 차량 10분', note: '16:30 전원 집결 & 기념품 쇼핑', query: 'Lotte Mart Nha Trang' },
+      { id: 'coco', day: 4, num: 13, name: '코코 스파 (COCO SPA · 깜란)', coords: [12.0631, 109.1955], color: '#4f46e5', dist: '깜란 공항에서 차량 약 15~20분', note: '16:50~18:50 선택 90분 마사지 & 샤워', query: 'COCO SPA Golden Bay Cam Lam' }
+    ];
+
+    let routeMap = null;
+    let routeLayerGroup = null;
+    let routeMarkers = {};
+    let currentRouteDay = 'all';
+
+    function initRouteMap() {
+      if (routeMap || typeof L === 'undefined') return;
+      routeMap = L.map('route-map', { zoomControl: true }).setView([11.82, 109.12], 9);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(routeMap);
+      routeLayerGroup = L.layerGroup().addTo(routeMap);
+      filterRouteDay('all');
+    }
+
+    function filterRouteDay(day) {
+      currentRouteDay = String(day);
+
+      document.querySelectorAll('.route-filter-btn').forEach(btn => {
+        if (btn.dataset.day === currentRouteDay) {
+          btn.className = 'route-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-ocean-700 text-white shadow-sm transition';
+        } else {
+          btn.className = 'route-filter-btn shrink-0 px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 transition';
+        }
+      });
+
+      const filtered = currentRouteDay === 'all'
+        ? ROUTE_STOPS
+        : ROUTE_STOPS.filter(s => String(s.day) === currentRouteDay);
+
+      renderDistanceCards(filtered);
+
+      if (!routeMap || !routeLayerGroup) return;
+      routeLayerGroup.clearLayers();
+      routeMarkers = {};
+
+      const dayColors = { 1: '#334155', 2: '#0d9488', 3: '#f97316', 4: '#4f46e5' };
+      const daysToDraw = currentRouteDay === 'all' ? [1, 2, 3, 4] : [Number(currentRouteDay)];
+
+      daysToDraw.forEach(dNum => {
+        const pts = ROUTE_STOPS.filter(s => s.day === dNum).map(s => s.coords);
+        if (pts.length > 1) {
+          L.polyline(pts, { color: dayColors[dNum], weight: 3.5, opacity: 0.78, dashArray: '6, 6' }).addTo(routeLayerGroup);
+        }
+      });
+
+      const bounds = [];
+      filtered.forEach(s => {
+        const icon = L.divIcon({
+          className: '',
+          html: `<div class="custom-pin" style="background:${s.color};">${s.num}</div>`,
+          iconSize: [28, 28],
+          iconAnchor: [14, 14]
+        });
+        const popupHtml = `
+          <div style="min-width:170px;">
+            <div style="font-size:10px;font-weight:800;color:${s.color};">DAY ${s.day} · #${s.num}</div>
+            <div style="font-size:13px;font-weight:800;color:#0f172a;margin-top:2px;">${s.name}</div>
+            <div style="font-size:11px;color:#475569;margin-top:3px;">${s.note}</div>
+            <div style="font-size:10px;color:#0f766e;font-weight:700;margin-top:4px;">${s.dist}</div>
+            <a href="${mapsUrl(s.query)}" target="_blank" rel="noopener" style="display:inline-block;margin-top:6px;font-size:11px;font-weight:700;color:#0d9488;text-decoration:underline;">구글 지도 열기 →</a>
+          </div>
+        `;
+        const marker = L.marker(s.coords, { icon }).bindPopup(popupHtml).addTo(routeLayerGroup);
+        routeMarkers[s.id] = marker;
+        bounds.push(s.coords);
+      });
+
+      if (bounds.length > 0) {
+        routeMap.fitBounds(bounds, { padding: [32, 32], maxZoom: 13 });
+      }
+    }
+
+    function focusRouteStop(stopId) {
+      const stop = ROUTE_STOPS.find(s => s.id === stopId);
+      if (!stop || !routeMap) return;
+      routeMap.setView(stop.coords, 13, { animate: true });
+      if (routeMarkers[stopId]) {
+        routeMarkers[stopId].openPopup();
+      }
+      document.getElementById('route-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    function renderDistanceCards(stops) {
+      const container = document.getElementById('distance-cards-container');
+      container.innerHTML = stops.map(s => `
+        <div onclick="focusRouteStop('${s.id}')" class="cursor-pointer bg-slate-50 hover:bg-ocean-50/70 border border-slate-200/70 rounded-xl p-3 flex items-start gap-3 transition">
+          <span class="w-6 h-6 rounded-full text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5" style="background:${s.color};">${s.num}</span>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-xs font-extrabold text-slate-800 truncate">${s.name}</p>
+              <span class="text-[10px] font-bold text-slate-400 shrink-0">Day ${s.day}</span>
+            </div>
+            <p class="text-[11px] font-bold text-ocean-700 mt-0.5">${s.dist}</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">${s.note}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 5. VIETNAMESE CUISINE GUIDE (8 CLASSIC DISHES)
+    // =========================================================
+    const VIET_FOODS = [
+      {
+        name: '퍼 (Phở · 소고기 쌀국수)',
+        tag: '국민 대표 요리',
+        desc: '소뼈와 향신료를 푹 고아낸 맑은 육수에 부드러운 쌀국수와 소고기 편육을 얹어 라임·고추·숙주와 함께 즐기는 베트남 대표 면 요리입니다.',
+        tip: '고수 빼기: "콩 안 라우 무이(Không ăn rau mùi)"',
+        img: 'https://images.unsplash.com/photo-1582878826629-29b7ad1cdc43?auto=format&fit=crop&w=800&q=80',
+        emoji: '🍜'
+      },
+      {
+        name: '반미 (Bánh Mì · 베트남식 바게트)',
+        tag: '간편 브런치',
+        desc: '겉은 바삭하고 속은 폭신한 쌀 바게트 안에 파테, 구운 돼지고기, 오이, 무·당근 절임, 특제 소스를 가득 넣은 베트남식 샌드위치입니다.',
+        tip: '나트랑 자유시간 중 로컬 반미 맛집 강추!',
+        img: 'https://images.unsplash.com/photo-1600454309261-3dc9b7597637?auto=format&fit=crop&w=800&q=80',
+        emoji: '🥖'
+      },
+      {
+        name: '분짜 (Bún Chả · 숯불고기 국수)',
+        tag: '호불호 제로',
+        desc: '불향 가득한 숯불 돼지고기 완자와 삼겹살을 새콤달콤한 느억맘 소스에 담가 쌀국수 면(분)과 신선한 채소를 적셔 먹는 인기 메뉴입니다.',
+        tip: '튀김 만두(넴·Nem)를 추가해 함께 드시면 환상 조합!',
+        img: 'https://images.unsplash.com/photo-1529692236671-f1f6cf9683ba?auto=format&fit=crop&w=800&q=80',
+        emoji: '🍖'
+      },
+      {
+        name: '반세오 (Bánh Xèo · 베트남식 부침개)',
+        tag: '바삭한 별미',
+        desc: '강황 가루를 넣은 쌀가루 반죽에 새우·돼지고기·숙주를 넣고 바삭하게 부쳐내 라이스페이퍼와 채소에 싸서 소스에 찍어 먹습니다.',
+        tip: '나트랑 시내 반세오 전문점에서 꼭 드셔보세요!',
+        img: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=800&q=80',
+        emoji: '🥞'
+      },
+      {
+        name: '넴느엉 (Nem Nướng · 나트랑 쌈요리)',
+        tag: '나트랑 시그니처',
+        desc: '숯불에 구운 돼지고기 소시지, 바삭한 튀김 만두피, 망고·오이·채소를 라이스페이퍼에 말아 고소한 땅콩·새우 특제 소스에 찍어 먹습니다.',
+        tip: '나트랑 3대 넴느엉 맛집(당반꾸옌 등) 추천!',
+        img: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80',
+        emoji: '🌯'
+      },
+      {
+        name: '고이꾸온 (Gỏi Cuốn · 월남쌈)',
+        tag: '상큼한 에피타이저',
+        desc: '얇은 라이스페이퍼에 삶은 새우, 돼지고기, 쌀국수, 부추와 신선한 허브를 돌돌 말아 땅콩 소스나 느억맘 소스에 찍어 먹습니다.',
+        tip: '더운 날씨에 입맛 돋우기 최고입니다.',
+        img: 'https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80',
+        emoji: '🥗'
+      },
+      {
+        name: '라우무옹 싸오 또이 (모닝글로리 마늘볶음)',
+        tag: '필수 사이드',
+        desc: '아삭한 공심채(모닝글로리)를 다진 마늘과 굴소스에 센 불로 볶아낸 국민 반찬으로, 어떤 해산물·고기 요리와도 찰떡궁합입니다.',
+        tip: '주문 시 "라우무옹 싸오 또이"라고 말씀하세요!',
+        img: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+        emoji: '🥬'
+      },
+      {
+        name: '카페 쓰어다 & 코코넛 커피',
+        tag: '베트남 필수 음료',
+        desc: '진하게 내린 로부스타 드립 커피에 달콤한 연유와 얼음을 넣은 쓰어다, 그리고 코코넛 스무디를 올린 코코넛 커피는 1일 1잔 필수입니다.',
+        tip: '덜 달게: "잇 드엉(Ít đường)"',
+        img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+        emoji: '☕'
+      }
+    ];
+
+    function renderVietFoods() {
+      const container = document.getElementById('vietfood-container');
+      container.innerHTML = VIET_FOODS.map(f => `
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 flex">
+          <div onclick="openLightbox('${f.img}', '${escapeHtml(f.name)}')" class="cursor-pointer w-28 shrink-0 bg-slate-200 relative overflow-hidden">
+            <img src="${f.img}" alt="${escapeHtml(f.name)}" loading="lazy" onerror="handleImgError(this, '${f.emoji}', 'from-ocean-500 to-teal-700')" class="w-full h-full object-cover">
+          </div>
+          <div class="p-3 flex-1 min-w-0 space-y-1">
+            <span class="text-[10px] font-bold text-coral-600 bg-orange-50 px-2 py-0.5 rounded-full">${f.tag}</span>
+            <h3 class="text-xs font-extrabold text-slate-800 leading-snug">${f.name}</h3>
+            <p class="text-[11px] text-slate-600 leading-relaxed">${f.desc}</p>
+            <p class="text-[10px] font-bold text-ocean-700 pt-0.5">💡 ${f.tip}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 6. OUR TRIP MEALS (PDF MENU 01, SET MENU 02, BBQ, LOBSTER)
+    // =========================================================
+    const OUR_MEALS = [
+      {
+        dayBadge: 'DAY 2 점심 · 3/19(금) 13:00',
+        badgeColor: 'bg-ocean-600',
+        title: '바이꼭 해상 가두리 식당 (MENU 01 확정)',
+        subtitle: 'Floating Restaurant in Vinh Hy Bay · 투어 포함 식사',
+        mapQuery: 'Bai Coc Vinh Hy',
+        heroImg: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=900&q=80',
+        courses: [
+          { ko: '1. 모둠 바다달팽이 찜', en: 'Steamed assorted sea snails', img: 'https://images.unsplash.com/photo-1615141982883-c7ad0e69fd62?auto=format&fit=crop&w=300&q=75', emoji: '🐚' },
+          { ko: '2. 파기름 굴구이', en: 'Grilled oysters with scallion oil', img: 'https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?auto=format&fit=crop&w=300&q=75', emoji: '🦪' },
+          { ko: '3. 레몬그라스 조개찜', en: 'Steamed clams with lemongrass', img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=300&q=75', emoji: '🍲' },
+          { ko: '4. 오징어찜 & 라이스페이퍼', en: 'Steamed squid + rice paper', img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=300&q=75', emoji: '🦑' },
+          { ko: '5. 타이거새우 맥주찜', en: 'Beer-steamed tiger prawns', img: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=300&q=75', emoji: '🦐' },
+          { ko: '6. 계란 볶음밥', en: 'Egg fried rice', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=300&q=75', emoji: '🍳' },
+          { ko: '7. 바다포도 & 마요네즈 소스', en: 'Sea grapes with mayonnaise sauce', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=75', emoji: '🍇' },
+          { ko: '8. 해산물 전골 & 생쌀국수', en: 'Seafood hotpot + fresh rice noodles', img: 'https://images.unsplash.com/photo-1547928576-a4a33237cbc3?auto=format&fit=crop&w=300&q=75', emoji: '🥘' },
+          { ko: '9. 제철 과일 · 생수 · 물수건', en: 'Fresh fruit + bottled mineral water + cold towel', img: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=300&q=75', emoji: '🍉' }
+        ]
+      },
+      {
+        dayBadge: 'DAY 2 저녁 · 3/19(금) 18:45',
+        badgeColor: 'bg-coral-500',
+        title: '판랑 로컬 숯불 바비큐 (Quán Nướng Số 1 GO!)',
+        subtitle: 'Quán Nướng Số 1 Go! Ninh Thuận (★4.9) · 현지 공동경비 결제',
+        mapQuery: 'Quán Nướng Số 1 Go! Ninh Thuận',
+        heroImg: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80',
+        courses: [
+          { ko: '숯불 양념 소고기 구이', en: 'Charcoal-grilled marinated beef (Bò nướng)', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=300&q=75', emoji: '🥩' },
+          { ko: '생삼겹살 · 목살 숯불구이', en: 'Grilled pork belly & neck (Ba chỉ nướng)', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=300&q=75', emoji: '🥓' },
+          { ko: '사떼 양념 오징어·문어 구이', en: 'Grilled satay squid & octopus (Mực nướng sa tế)', img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=300&q=75', emoji: '🐙' },
+          { ko: '칠리솔트 왕새우 숯불구이', en: 'Chili-salt grilled prawns (Tôm nướng muối ớt)', img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=300&q=75', emoji: '🦐' },
+          { ko: '파기름 · 치즈 굴구이', en: 'Grilled oysters with scallion/cheese (Hàu nướng)', img: 'https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?auto=format&fit=crop&w=300&q=75', emoji: '🦪' },
+          { ko: '얼큰 김치 · 해산물 전골', en: 'Spicy kimchi / seafood hotpot (Lẩu)', img: 'https://images.unsplash.com/photo-1547928576-a4a33237cbc3?auto=format&fit=crop&w=300&q=75', emoji: '🍲' }
+        ]
+      },
+      {
+        dayBadge: 'DAY 3 점심 · 3/20(토) 14:00',
+        badgeColor: 'bg-teal-600',
+        title: '판랑 현지식 맛집 Lộc Ký (SET MENU 02 확정)',
+        subtitle: 'Loc Ky Vietnamese Restaurant · 투어 포함 식사',
+        mapQuery: 'Com Nieu Loc Ky Phan Rang',
+        heroImg: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=80',
+        courses: [
+          { ko: '1. 팬에 구운 삼겹살', en: 'Pan-seared pork belly', img: 'https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?auto=format&fit=crop&w=300&q=75', emoji: '🥓' },
+          { ko: '2. 새콤달콤 오징어 볶음', en: 'Sweet-and-sour stir-fried squid', img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=300&q=75', emoji: '🦑' },
+          { ko: '3. 감칠맛 소스 새우 조림', en: 'Shrimp braised in a savory sauce', img: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=300&q=75', emoji: '🦐' },
+          { ko: '4. 뚝배기 생선 조림', en: 'Fish braised in a clay pot', img: 'https://images.unsplash.com/photo-1534939561126-855b8675edd7?auto=format&fit=crop&w=300&q=75', emoji: '🐟' },
+          { ko: '5. 비네그레트 드레싱 샐러드', en: 'Salad with vinaigrette dressing', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=300&q=75', emoji: '🥗' },
+          { ko: '6. 새우 단호박국', en: 'Pumpkin soup with shrimp', img: 'https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?auto=format&fit=crop&w=300&q=75', emoji: '🥣' },
+          { ko: '7. 베트남식 뚝배기밥', en: 'Clay pot rice (Cơm niêu)', img: 'https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?auto=format&fit=crop&w=300&q=75', emoji: '🍚' },
+          { ko: '8. 제철 과일', en: 'Fresh fruit', img: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=300&q=75', emoji: '🍍' },
+          { ko: '9. 베트남 아이스티', en: 'Iced tea (Trà đá)', img: 'https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=300&q=75', emoji: '🧋' }
+        ]
+      },
+      {
+        dayBadge: 'DAY 3 저녁 · 3/20(토) 18:45',
+        badgeColor: 'bg-rose-600',
+        title: '판랑 해산물 만찬 (Hải Sản Lộc Quý Cang)',
+        subtitle: '라이브 랍스터 10마리 + 해산물 만찬 (★4.4) · 현지 공동경비 결제',
+        mapQuery: 'Hải Sản Lộc Quý Cang Ninh Chử',
+        heroImg: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=900&q=80',
+        courses: [
+          { ko: '라이브 랍스터 치즈·갈릭 버터 구이', en: 'Grilled live lobster with cheese & garlic butter (Tôm hùm nướng)', img: 'https://images.unsplash.com/photo-1553659971-f01207815844?auto=format&fit=crop&w=300&q=75', emoji: '🦞' },
+          { ko: '신선 꽃게 맥주찜', en: 'Steamed sea crab with beer (Ghẹ hấp bia)', img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?auto=format&fit=crop&w=300&q=75', emoji: '🦀' },
+          { ko: '파기름 가리비 · 굴구이', en: 'Grilled scallops & oysters with scallion oil (Sò điệp nướng mỡ hành)', img: 'https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?auto=format&fit=crop&w=300&q=75', emoji: '🦪' },
+          { ko: '판랑 특산 반건조 오징어 구이', en: 'Grilled semi-dried squid (Mực một nắng nướng)', img: 'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=300&q=75', emoji: '🦑' },
+          { ko: '타마린드 소스 새우 · 조개 볶음', en: 'Stir-fried shrimp & clams in tamarind sauce (Rang me)', img: 'https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=300&q=75', emoji: '🦐' },
+          { ko: '해산물 볶음밥 & 해산물 전골', en: 'Seafood fried rice & hotpot (Cơm chiên & Lẩu hải sản)', img: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=300&q=75', emoji: '🥘' }
+        ]
+      },
+      {
+        dayBadge: 'DAY 4 점심 · 3/21(일) 12:15~16:30',
+        badgeColor: 'bg-indigo-600',
+        title: '나트랑 시내 자유 식사 & 카페 투어',
+        subtitle: '3~5인 소그룹 자유 선택 · 개별 결제',
+        mapQuery: 'Dam Market Nha Trang',
+        heroImg: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=900&q=80',
+        courses: [
+          { ko: '나트랑 넴느엉 (당반꾸옌 등)', en: 'Nha Trang Nem Nuong (Grilled pork rolls)', img: 'https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=300&q=75', emoji: '🌯' },
+          { ko: '바삭한 해산물 반세오', en: 'Crispy Vietnamese pancake (Banh Xeo)', img: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=300&q=75', emoji: '🥞' },
+          { ko: '콩 카페 · 안 카페 코코넛 커피', en: 'Cong Caphe / An Cafe Coconut Coffee', img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=75', emoji: '☕' }
+        ]
+      }
+    ];
+
+    function renderOurMeals() {
+      const container = document.getElementById('ourfood-container');
+      container.innerHTML = OUR_MEALS.map(m => `
+        <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100">
+          <div class="relative h-36 bg-slate-800 cursor-pointer" onclick="openLightbox('${m.heroImg}', '${escapeHtml(m.title)}')">
+            <img src="${m.heroImg}" alt="${escapeHtml(m.title)}" loading="lazy" onerror="handleImgError(this, '🍽️', 'from-slate-700 to-slate-900')" class="w-full h-full object-cover opacity-85">
+            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-900/30 to-transparent p-3.5 flex flex-col justify-end">
+              <span class="self-start text-[10px] font-extrabold text-white ${m.badgeColor} px-2 py-0.5 rounded-full">${m.dayBadge}</span>
+              <h3 class="text-sm font-extrabold text-white mt-1 leading-snug">${m.title}</h3>
+              <p class="text-[11px] text-slate-200">${m.subtitle}</p>
+            </div>
+          </div>
+          <div class="p-3.5 space-y-2.5">
+            <div class="grid grid-cols-1 gap-2">
+              ${m.courses.map(c => `
+                <div class="flex items-center gap-2.5 bg-slate-50 rounded-xl p-2 border border-slate-100">
+                  <div onclick="openLightbox('${c.img}', '${escapeHtml(c.ko + ' (' + c.en + ')')}')" class="cursor-pointer w-12 h-12 rounded-lg overflow-hidden shrink-0 bg-slate-200">
+                    <img src="${c.img}" alt="${escapeHtml(c.ko)}" loading="lazy" onerror="handleImgError(this, '${c.emoji}', 'from-ocean-500 to-teal-700')" class="w-full h-full object-cover">
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    <p class="text-xs font-extrabold text-slate-800 leading-snug">${c.ko}</p>
+                    <p class="text-[10px] text-slate-500 leading-snug mt-0.5">${c.en}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <a href="${mapsUrl(m.mapQuery)}" target="_blank" rel="noopener" class="w-full flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold py-2.5 rounded-xl transition">
+              <i class="fa-solid fa-map-location-dot"></i> 구글 지도에서 식당 위치 보기
+            </a>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 7. EXCHANGE RATE CALCULATOR (1,000 VND ≈ 55 KRW)
+    // =========================================================
+    const RATE_KRW_PER_VND = 0.055;
+
+    function calcFromVnd() {
+      const vnd = parseFloat(document.getElementById('input-vnd').value) || 0;
+      document.getElementById('input-krw').value = Math.round(vnd * RATE_KRW_PER_VND);
+    }
+
+    function calcFromKrw() {
+      const krw = parseFloat(document.getElementById('input-krw').value) || 0;
+      document.getElementById('input-vnd').value = Math.round(krw / RATE_KRW_PER_VND);
+    }
+
+    function setVnd(amount) {
+      document.getElementById('input-vnd').value = amount;
+      calcFromVnd();
+    }
+
+    // =========================================================
+    // 8. SHOPPING LIST (WITH PHOTOS & LIGHTBOX)
+    // =========================================================
+    const SHOPPING_ITEMS = [
+      { name: 'G7 3in1 인스턴트 커피', store: '롯데마트', price: '약 60,000~130,000₫', desc: '베트남 여행 부동의 1위 기념품! 달달하고 진한 국민 믹스커피.', img: 'https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&w=400&q=80', emoji: '☕' },
+      { name: '콘삭(다람쥐) 헤이즐넛 커피', store: '롯데마트', price: '약 70,000~120,000₫', desc: '고소한 헤이즐넛 향이 일품인 드립백·분쇄 커피. 선물용으로 강추.', img: 'https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=400&q=80', emoji: '🐿️' },
+      { name: '아치카페(Archcafé) 코코넛 카푸치노', store: '롯데마트', price: '약 65,000~85,000₫', desc: '집에서도 콩카페 코코넛 커피 맛을 즐길 수 있는 스틱형 인기 상품.', img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=80', emoji: '🥥' },
+      { name: '건망고 (무가당/저당 소프트)', store: '롯데마트 · 담 시장', price: '약 70,000~150,000₫', desc: '쫀득하고 새콤달콤한 열대과일 간식. 롯데마트는 정찰제, 시장은 시식 후 흥정.', img: 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=400&q=80', emoji: '🥭' },
+      { name: '껍질째 구운 통 캐슈넛', store: '롯데마트 · 담 시장', price: '약 120,000~220,000₫', desc: '세계 최대 캐슈넛 생산국 베트남의 고소하고 알 굵은 맥주 안주.', img: 'https://images.unsplash.com/photo-1536591375667-f3603db76e99?auto=format&fit=crop&w=400&q=80', emoji: '🥜' },
+      { name: '탑젤리(Top Fruit) 망고 젤리', store: '롯데마트', price: '약 35,000~55,000₫', desc: '회사·지인 대량 나눔 선물로 가장 인기 있는 쫀득한 망고 젤리.', img: 'https://images.unsplash.com/photo-1582058091505-f87a2e55a40f?auto=format&fit=crop&w=400&q=80', emoji: '🍬' },
+      { name: '게리(Gery) 치즈 크래커', store: '롯데마트', price: '약 25,000~35,000₫', desc: '단짠단짠 치즈 크림이 듬뿍 발린 중독성 강한 과자.', img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=400&q=80', emoji: '🧀' },
+      { name: '친수(Chinsu) 칠리소스 & 하오하오 라면', store: '롯데마트', price: '약 15,000~30,000₫', desc: '베트남 만능 매콤 소스 친수와 400원대 새우맛 국민 컵라면.', img: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=400&q=80', emoji: '🌶️' },
+      { name: '라탄 가방 · 비치웨어 · 아오자이', store: '담 시장', price: '약 150,000~350,000₫', desc: '휴양지 감성 라탄 소품과 원피스. 처음 부르는 가격의 50~60% 선에서 흥정!', img: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=400&q=80', emoji: '👜' }
+    ];
+
+    function renderShopping() {
+      const container = document.getElementById('shopping-container');
+      container.innerHTML = SHOPPING_ITEMS.map(item => `
+        <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex gap-3 items-center">
+          <div onclick="openLightbox('${item.img}', '${escapeHtml(item.name + ' (' + item.price + ')')}')" class="cursor-pointer w-20 h-20 rounded-xl overflow-hidden shrink-0 bg-slate-200">
+            <img src="${item.img}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="handleImgError(this, '${item.emoji}', 'from-amber-400 to-orange-500')" class="w-full h-full object-cover">
+          </div>
+          <div class="flex-1 min-w-0 space-y-1">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full ${item.store.includes('담 시장') && !item.store.includes('롯데') ? 'bg-orange-50 text-coral-600' : 'bg-ocean-50 text-ocean-700'}">${item.store}</span>
+              <span class="text-[10px] font-bold text-slate-500">${item.price}</span>
+            </div>
+            <h3 class="text-xs font-extrabold text-slate-800 leading-snug">${item.name}</h3>
+            <p class="text-[11px] text-slate-500 leading-relaxed">${item.desc}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 9. CHECKLIST (LOCALSTORAGE AUTO-SAVE)
+    // =========================================================
+    const CHECKLIST_KEY = 'earth_travelers_vn_checklist_v1';
+    const CHECKLIST_GROUPS = [
+      {
+        title: '🛂 필수 서류 · 금융',
+        items: [
+          { id: 'c1', text: '여권 (2027.03.18 기준 유효기간 6개월 이상)' },
+          { id: 'c2', text: '항공권 E-티켓 (RS0115 / BX0104) 저장' },
+          { id: 'c3', text: '베트남 온라인 사전입국신고서(PAI) 작성 & QR코드 캡처 저장' },
+          { id: 'c4', text: '현지 공금 1,800,000 VND (가급적 50만 동권 위주) + 개인 경비' },
+          { id: 'c5', text: '트래블월렛 / 트래블로그 카드 & 그랩(Grab) 앱 카드 등록' }
+        ]
+      },
+      {
+        title: '🏊 물놀이 · 스노클링 준비물',
+        items: [
+          { id: 'c6', text: '수영복 / 래시가드 (빈히만 스노클링 + 리조트 워터파크)' },
+          { id: 'c7', text: '아쿠아슈즈 (보트 입수·산호 보호용 강력 추천)' },
+          { id: 'c8', text: '방수팩 & 비치타월 / 얇은 바람막이 겉옷' },
+          { id: 'c9', text: '선크림, 선글라스, 모자 (판랑은 햇볕이 매우 강함)' }
+        ]
+      },
+      {
+        title: '🔋 전자기기 · 상비약 · 의류',
+        items: [
+          { id: 'c10', text: '베트남 유심(USIM) / eSIM 또는 로밍 사전 준비' },
+          { id: 'c11', text: '보조배터리 (기내 수하물 휴대 필수) & 220V 충전기' },
+          { id: 'c12', text: '개인 상비약 (멀미약·소화제·지사제·방수밴드·모기 기피제)' },
+          { id: 'c13', text: '여름 의류 3~4벌 + 비행기·버스 냉방용 가벼운 긴팔' }
+        ]
+      }
+    ];
+
+    function getCheckedMap() {
+      try {
+        return JSON.parse(localStorage.getItem(CHECKLIST_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveCheckedMap(map) {
+      try {
+        localStorage.setItem(CHECKLIST_KEY, JSON.stringify(map));
+      } catch (e) {}
+    }
+
+    function toggleCheckItem(id, checked) {
+      const map = getCheckedMap();
+      map[id] = checked;
+      saveCheckedMap(map);
+      updateChecklistProgress();
+    }
+
+    function updateChecklistProgress() {
+      const map = getCheckedMap();
+      const allIds = CHECKLIST_GROUPS.flatMap(g => g.items.map(i => i.id));
+      const done = allIds.filter(id => map[id]).length;
+      const pct = allIds.length ? Math.round((done / allIds.length) * 100) : 0;
+      document.getElementById('checklist-progress-text').textContent = `${done} / ${allIds.length} 완료 (${pct}%)`;
+      document.getElementById('checklist-progress-bar').style.width = `${pct}%`;
+    }
+
+    function renderChecklist() {
+      const map = getCheckedMap();
+      const container = document.getElementById('checklist-container');
+      container.innerHTML = CHECKLIST_GROUPS.map(g => `
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5">
+          <h3 class="text-xs font-extrabold text-ocean-800">${g.title}</h3>
+          <div class="space-y-2">
+            ${g.items.map(it => `
+              <label class="check-item flex items-start gap-2.5 cursor-pointer text-xs text-slate-700">
+                <input type="checkbox" ${map[it.id] ? 'checked' : ''} onchange="toggleCheckItem('${it.id}', this.checked)" class="mt-0.5 w-4 h-4 accent-ocean-600 rounded shrink-0" />
+                <span class="leading-snug font-medium">${it.text}</span>
+              </label>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+      updateChecklistProgress();
+    }
+
+    function resetChecklist() {
+      saveCheckedMap({});
+      renderChecklist();
+      showToast('준비물 체크리스트가 초기화되었습니다.');
+    }
+
+    // =========================================================
+    // 10. VIETNAMESE PHRASEBOOK WITH WEB SPEECH TTS
+    // =========================================================
+    const PHRASES = [
+      { ko: '안녕하세요', vi: 'Xin chào', pron: '신 짜오' },
+      { ko: '감사합니다', vi: 'Cảm ơn', pron: '깜 언' },
+      { ko: '죄송합니다 / 실례합니다', vi: 'Xin lỗi', pron: '신 로이' },
+      { ko: '얼마예요?', vi: 'Bao nhiêu tiền?', pron: '바오 니에우 띠엔?' },
+      { ko: '조금 깎아주세요', vi: 'Giảm giá một chút nhé', pron: '잠 자 못 쭛 녜' },
+      { ko: '계산서 주세요', vi: 'Tính tiền giúp tôi', pron: '띤 띠엔 줍 또이' },
+      { ko: '고수 빼주세요', vi: 'Không ăn rau mùi', pron: '콩 안 라우 무이' },
+      { ko: '덜 달게 해주세요', vi: 'Ít đường nhé', pron: '잇 드엉 녜' },
+      { ko: '얼음 조금만 주세요', vi: 'Ít đá nhé', pron: '잇 다 녜' },
+      { ko: '정말 맛있어요!', vi: 'Rất ngon!', pron: '젓 응온!' },
+      { ko: '맥주 주세요', vi: 'Cho tôi bia', pron: '쪼 또이 비아' },
+      { ko: '화장실이 어디예요?', vi: 'Nhà vệ sinh ở đâu?', pron: '냐 베 신 어 더우?' }
+    ];
+
+    function speakVietnamese(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('이 브라우저에서는 음성 재생을 지원하지 않습니다.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'vi-VN';
+      utter.rate = 0.9;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function renderPhrases() {
+      const container = document.getElementById('phrase-container');
+      container.innerHTML = PHRASES.map(p => `
+        <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 flex items-center justify-between gap-3">
+          <div class="min-w-0">
+            <p class="text-xs font-extrabold text-slate-800">${p.ko}</p>
+            <p class="text-sm font-extrabold text-ocean-700 mt-0.5">${p.vi}</p>
+            <p class="text-[11px] text-slate-500">[ ${p.pron} ]</p>
+          </div>
+          <button onclick="speakVietnamese('${p.vi.replace(/'/g, "\\'")}')" class="shrink-0 w-10 h-10 rounded-xl bg-ocean-50 hover:bg-ocean-100 active:scale-95 text-ocean-700 flex items-center justify-center transition" aria-label="발음 듣기">
+            <i class="fa-solid fa-volume-high"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================
+    // 11. NICKNAME & ATTENDANCE CHECK (CLOUDFLARE PAGES FUNCTIONS + KV)
+    // =========================================================
+    const PAGES_API_ENDPOINT = '/api/attendance';
+    const TOTAL_MEMBERS = 20;
+
+    const MEMBER_ROSTER = [
+      '미식여행', '로라', '쭈', '토토', '프라',
+      '아인이', '그림비', '가비', '원현우', '안나0',
+      '서준', '슈퍼개미', '유은', '모닝', '용쓰76',
+      '전종규', 'Le', '타임', '소니아', '아자'
+    ];
+
+    const ATTENDANCE_SESSIONS = [
+      { id: 'day1_airport', label: 'Day 1 · 3/18(목) 23:30 깜란 공항 입국장 미팅', desc: '수하물 수취 후 출구 앞 전용 버스 피켓 집결' },
+      { id: 'day2_morning', label: 'Day 2 · 3/19(금) 09:00 Navy Hotel 로비 출발', desc: '체크아웃 후 빈히만 단독 보트 투어 출발 집결' },
+      { id: 'day2_dinner',  label: 'Day 2 · 3/19(금) 18:30 리조트 로비 저녁 출발', desc: '판랑 로컬 바비큐 맛집 이동 버스 탑승' },
+      { id: 'day3_morning', label: 'Day 3 · 3/20(토) 10:30 리조트 로비 관광 출발', desc: '포클롱 가라이 참 탑 & 쭝선 꼬뜨 사원 투어 출발' },
+      { id: 'day3_dinner',  label: 'Day 3 · 3/20(토) 18:30 리조트 로비 만찬 출발', desc: '판랑 라이브 랍스터 해산물 만찬 이동 버스 탑승' },
+      { id: 'day4_checkout', label: 'Day 4 · 3/21(일) 10:30 리조트 체크아웃 출발', desc: '캐리어 버스 적재 후 나트랑 시내로 이동' },
+      { id: 'day4_lotte',   label: 'Day 4 · 3/21(일) 16:30 나트랑 롯데마트 집결', desc: '자유시간 종료 후 코코 스파 & 깜란 공항 이동 집결' }
+    ];
+
+    const NICKNAME_KEY = 'earth_travelers_vn_nickname_v1';
+    const DEMO_ATT_KEY = 'earth_travelers_vn_attendance_demo_v1';
+
+    let userNickname = '';
+    let currentSessionId = ATTENDANCE_SESSIONS[0].id;
+    let currentAttendanceState = { records: [], completedAt: null };
+    let isPagesApiAvailable = false;
+    let attendancePollTimer = null;
+    let resetConfirmPending = false;
+    let resetConfirmTimer = null;
+
+    function initNickname() {
+      const selectEl = document.getElementById('nickname-input');
+      if (selectEl) {
+        selectEl.innerHTML = '<option value="">본인 닉네임을 선택하세요</option>' +
+          MEMBER_ROSTER.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
+      }
+      try {
+        const saved = (localStorage.getItem(NICKNAME_KEY) || '').trim();
+        userNickname = MEMBER_ROSTER.includes(saved) ? saved : '';
+      } catch (e) {
+        userNickname = '';
+      }
+      renderNicknameBar();
+    }
+
+    function renderNicknameBar() {
+      const editBox = document.getElementById('nickname-edit-box');
+      const savedBox = document.getElementById('nickname-saved-box');
+      const displayEl = document.getElementById('nickname-display');
+      const inputEl = document.getElementById('nickname-input');
+
+      if (userNickname) {
+        editBox.classList.add('hidden');
+        savedBox.classList.remove('hidden');
+        displayEl.textContent = userNickname;
+      } else {
+        editBox.classList.remove('hidden');
+        savedBox.classList.add('hidden');
+        inputEl.value = '';
+      }
+      renderAttendanceUI();
+    }
+
+    function saveNickname() {
+      const inputEl = document.getElementById('nickname-input');
+      const val = inputEl.value.trim();
+      if (!val) {
+        showToast('목록에서 본인 닉네임을 선택해 주세요!');
+        inputEl.focus();
+        return;
+      }
+      userNickname = val;
+      try {
+        localStorage.setItem(NICKNAME_KEY, userNickname);
+      } catch (e) {}
+      renderNicknameBar();
+      showToast(`"${userNickname}"님으로 등록되었습니다!`);
+    }
+
+    function openNicknameEdit() {
+      const editBox = document.getElementById('nickname-edit-box');
+      const savedBox = document.getElementById('nickname-saved-box');
+      const inputEl = document.getElementById('nickname-input');
+      savedBox.classList.add('hidden');
+      editBox.classList.remove('hidden');
+      inputEl.value = userNickname;
+      inputEl.focus();
+    }
+
+    function initAttendanceSessions() {
+      const sel = document.getElementById('att-session-select');
+      if (!sel) return;
+      sel.innerHTML = ATTENDANCE_SESSIONS.map(s => `<option value="${s.id}">${s.label}</option>`).join('');
+      sel.value = currentSessionId;
+      updateSessionDesc();
+    }
+
+    function updateSessionDesc() {
+      const s = ATTENDANCE_SESSIONS.find(x => x.id === currentSessionId);
+      const el = document.getElementById('att-session-desc');
+      if (el && s) el.textContent = '📍 ' + s.desc;
+    }
+
+    function onSessionChange() {
+      const sel = document.getElementById('att-session-select');
+      currentSessionId = sel.value;
+      updateSessionDesc();
+      fetchAttendance(false);
+    }
+
+    function getDemoStore() {
+      try {
+        return JSON.parse(localStorage.getItem(DEMO_ATT_KEY) || '{}');
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function saveDemoStore(store) {
+      try {
+        localStorage.setItem(DEMO_ATT_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function getCurrentTimeStr() {
+      const now = new Date();
+      return now.toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+    }
+
+    function updateSyncBadge(online) {
+      const badge = document.getElementById('att-sync-badge');
+      const demoCtrl = document.getElementById('att-demo-controls');
+      if (!badge) return;
+      if (online) {
+        badge.textContent = '🟢 실시간 연동됨';
+        badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        if (demoCtrl) demoCtrl.classList.add('hidden');
+      } else {
+        badge.textContent = '🟡 로컬 미리보기';
+        badge.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        if (demoCtrl) demoCtrl.classList.remove('hidden');
+      }
+    }
+
+    async function fetchAttendance(showFeedback) {
+      const icon = document.getElementById('att-refresh-icon');
+      if (icon && showFeedback) icon.classList.add('fa-spin');
+
+      try {
+        const res = await fetch(`${PAGES_API_ENDPOINT}?session=${encodeURIComponent(currentSessionId)}`, {
+          method: 'GET',
+          headers: { 'Accept': 'application/json' },
+          cache: 'no-store'
+        });
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json')) {
+          const data = await res.json();
+          isPagesApiAvailable = true;
+          currentAttendanceState = {
+            records: Array.isArray(data.records) ? data.records : [],
+            completedAt: data.completedAt || null
+          };
+          updateSyncBadge(true);
+          renderAttendanceUI();
+          if (showFeedback) showToast('실시간 출석 현황을 새로고침했습니다.');
+          if (icon) icon.classList.remove('fa-spin');
+          return;
+        }
+      } catch (e) {
+        // Fallback to local demo mode when not deployed on Cloudflare Pages
+      }
+
+      isPagesApiAvailable = false;
+      updateSyncBadge(false);
+      const store = getDemoStore();
+      currentAttendanceState = store[currentSessionId] || { records: [], completedAt: null };
+      renderAttendanceUI();
+      if (showFeedback) showToast('로컬 미리보기 현황을 새로고침했습니다.');
+      if (icon) icon.classList.remove('fa-spin');
+    }
+
+    async function handleAttendanceToggle() {
+      if (!userNickname) {
+        showToast('먼저 상단에서 본인 닉네임을 선택·저장해 주세요!');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const inputEl = document.getElementById('nickname-input');
+        if (inputEl) inputEl.focus();
+        return;
+      }
+
+      const isAlreadyPresent = currentAttendanceState.records.some(r => r.name === userNickname);
+      const action = isAlreadyPresent ? 'checkout' : 'checkin';
+
+      if (isPagesApiAvailable) {
+        try {
+          const res = await fetch(PAGES_API_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              session: currentSessionId,
+              name: userNickname,
+              action: action
+            })
+          });
+          if (res.ok) {
+            const data = await res.json();
+            currentAttendanceState = {
+              records: Array.isArray(data.records) ? data.records : [],
+              completedAt: data.completedAt || null
+            };
+            renderAttendanceUI();
+            showToast(action === 'checkin' ? `✅ ${userNickname}님 출석체크 완료!` : `${userNickname}님 출석이 취소되었습니다.`);
+            return;
+          }
+        } catch (e) {
+          showToast('서버 통신 중 오류가 발생했습니다. 다시 시도해 주세요.');
+          return;
+        }
+      }
+
+      // Local demo mode
+      const store = getDemoStore();
+      const state = store[currentSessionId] || { records: [], completedAt: null };
+      if (action === 'checkin') {
+        if (!state.records.some(r => r.name === userNickname)) {
+          state.records.push({ name: userNickname, time: getCurrentTimeStr() });
+        }
+        if (state.records.length >= TOTAL_MEMBERS && !state.completedAt) {
+          state.completedAt = getCurrentTimeStr();
+        }
+      } else {
+        state.records = state.records.filter(r => r.name !== userNickname);
+        if (state.records.length < TOTAL_MEMBERS) {
+          state.completedAt = null;
+        }
+      }
+      store[currentSessionId] = state;
+      saveDemoStore(store);
+      currentAttendanceState = state;
+      renderAttendanceUI();
+      showToast(action === 'checkin' ? `✅ ${userNickname}님 출석체크 완료!` : `${userNickname}님 출석이 취소되었습니다.`);
+    }
+
+    function fillDemoAttendance() {
+      const store = getDemoStore();
+      const state = store[currentSessionId] || { records: [], completedAt: null };
+      const presentSet = new Set(state.records.map(r => r.name));
+      const nowStr = getCurrentTimeStr();
+
+      for (const member of MEMBER_ROSTER) {
+        if (state.records.length >= TOTAL_MEMBERS - 1) break;
+        if (!presentSet.has(member) && member !== userNickname) {
+          state.records.push({ name: member, time: nowStr });
+          presentSet.add(member);
+        }
+      }
+      store[currentSessionId] = state;
+      saveDemoStore(store);
+      currentAttendanceState = state;
+      renderAttendanceUI();
+      showToast('테스트용으로 19명까지 채웠습니다! 본인 출석 버튼을 눌러 완료를 확인해 보세요.');
+    }
+
+    async function handleAttendanceReset() {
+      const btn = document.getElementById('att-reset-btn');
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        btn.textContent = '정말 초기화?';
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          resetConfirmPending = false;
+          btn.textContent = '초기화';
+        }, 3000);
+        return;
+      }
+
+      resetConfirmPending = false;
+      clearTimeout(resetConfirmTimer);
+      btn.textContent = '초기화';
+
+      if (isPagesApiAvailable) {
+        try {
+          const res = await fetch(PAGES_API_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ session: currentSessionId, action: 'reset' })
+          });
+          if (res.ok) {
+            currentAttendanceState = { records: [], completedAt: null };
+            renderAttendanceUI();
+            showToast('현재 회차 출석 기록이 초기화되었습니다.');
+            return;
+          }
+        } catch (e) {
+          showToast('초기화 중 오류가 발생했습니다.');
+          return;
+        }
+      }
+
+      const store = getDemoStore();
+      store[currentSessionId] = { records: [], completedAt: null };
+      saveDemoStore(store);
+      currentAttendanceState = { records: [], completedAt: null };
+      renderAttendanceUI();
+      showToast('현재 회차 출석 기록이 초기화되었습니다.');
+    }
+
+    function renderAttendanceUI() {
+      const records = currentAttendanceState.records || [];
+      const presentNames = new Set(records.map(r => r.name));
+      const absentList = MEMBER_ROSTER.filter(name => !presentNames.has(name));
+
+      const count = records.length;
+      const pct = Math.min(100, Math.round((count / TOTAL_MEMBERS) * 100));
+      const isComplete = count >= TOTAL_MEMBERS;
+
+      const countEl = document.getElementById('att-count-text');
+      const barEl = document.getElementById('att-progress-bar');
+      const bannerEl = document.getElementById('att-complete-banner');
+      const completeTimeEl = document.getElementById('att-complete-time');
+      const actionBtn = document.getElementById('att-action-btn');
+      const actionLabel = document.getElementById('att-action-label');
+
+      if (!countEl) return;
+
+      countEl.textContent = `${count} / ${TOTAL_MEMBERS}명 (${pct}%)`;
+      barEl.style.width = `${pct}%`;
+
+      if (isComplete) {
+        bannerEl.classList.remove('hidden');
+        completeTimeEl.textContent = currentAttendanceState.completedAt
+          ? `${currentAttendanceState.completedAt} 전원 집결 · 출석완료 처리되었습니다!`
+          : '20명 전원 집결 · 출석완료 처리되었습니다!';
+      } else {
+        bannerEl.classList.add('hidden');
+      }
+
+      const amIPresent = userNickname && presentNames.has(userNickname);
+      if (!userNickname) {
+        actionBtn.className = 'w-full py-3.5 rounded-2xl font-extrabold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-2 bg-slate-700 hover:bg-slate-800 text-white';
+        actionLabel.textContent = '상단에서 닉네임을 먼저 선택해 주세요';
+      } else if (amIPresent) {
+        actionBtn.className = 'w-full py-3.5 rounded-2xl font-extrabold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white';
+        actionLabel.textContent = `✅ ${userNickname}님 출석 완료 (누르면 취소)`;
+      } else {
+        actionBtn.className = 'w-full py-3.5 rounded-2xl font-extrabold text-sm shadow-sm active:scale-[0.98] transition flex items-center justify-center gap-2 bg-ocean-600 hover:bg-ocean-700 text-white';
+        actionLabel.textContent = `🙋 ${userNickname}님 출석체크 하기`;
+      }
+
+      document.getElementById('att-present-count').textContent = count;
+      document.getElementById('att-absent-count').textContent = absentList.length;
+
+      const presentEl = document.getElementById('att-present-list');
+      if (records.length === 0) {
+        presentEl.innerHTML = '<p class="col-span-2 text-[11px] text-slate-400 text-center py-3">아직 출석체크한 회원이 없습니다.</p>';
+      } else {
+        presentEl.innerHTML = records.map(r => `
+          <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-xl px-2.5 py-2 flex items-center justify-between gap-1">
+            <span class="text-xs font-extrabold text-emerald-900 truncate">${escapeHtml(r.name)}</span>
+            <span class="text-[10px] font-bold text-emerald-700 shrink-0">${escapeHtml(r.time || '')}</span>
+          </div>
+        `).join('');
+      }
+
+      const absentEl = document.getElementById('att-absent-list');
+      if (absentList.length === 0) {
+        absentEl.innerHTML = '<p class="text-xs font-extrabold text-emerald-600 py-1">🎉 미출석 인원 없음 (20명 전원 완료!)</p>';
+      } else {
+        absentEl.innerHTML = absentList.map(name => `
+          <span class="text-[11px] font-bold px-2.5 py-1 rounded-full ${name === userNickname ? 'bg-coral-500 text-white' : 'bg-slate-100 text-slate-600'}">${escapeHtml(name)}</span>
+        `).join('');
+      }
+    }
+
+    function startAttendancePolling() {
+      stopAttendancePolling();
+      attendancePollTimer = setInterval(() => {
+        if (isPagesApiAvailable) fetchAttendance(false);
+      }, 8000);
+    }
+
+    function stopAttendancePolling() {
+      if (attendancePollTimer) {
+        clearInterval(attendancePollTimer);
+        attendancePollTimer = null;
+      }
+    }
+
+    const PAGES_FUNCTION_CODE = `// 파일 경로: functions/api/attendance.js
+// Cloudflare Pages Settings -> Bindings -> KV namespace 변수명: ATTENDANCE_KV
+
+const TOTAL_MEMBERS = 20;
+
+function jsonResponse(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Cache-Control': 'no-store'
+    }
+  });
+}
+
+export async function onRequestGet(context) {
+  const { request, env } = context;
+  if (!env.ATTENDANCE_KV) {
+    return jsonResponse({ error: 'ATTENDANCE_KV binding missing' }, 500);
+  }
+  const url = new URL(request.url);
+  const session = url.searchParams.get('session') || 'day1_airport';
+  const raw = await env.ATTENDANCE_KV.get('att:' + session);
+  const state = raw ? JSON.parse(raw) : { records: [], completedAt: null };
+  return jsonResponse(state);
+}
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
+  if (!env.ATTENDANCE_KV) {
+    return jsonResponse({ error: 'ATTENDANCE_KV binding missing' }, 500);
+  }
+  const body = await request.json();
+  const session = String(body.session || 'day1_airport');
+  const action = String(body.action || 'checkin');
+  const name = String(body.name || '').trim();
+  const key = 'att:' + session;
+
+  if (action === 'reset') {
+    const empty = { records: [], completedAt: null };
+    await env.ATTENDANCE_KV.put(key, JSON.stringify(empty));
+    return jsonResponse(empty);
+  }
+
+  const raw = await env.ATTENDANCE_KV.get(key);
+  const state = raw ? JSON.parse(raw) : { records: [], completedAt: null };
+
+  const nowStr = new Date().toLocaleTimeString('ko-KR', {
+    timeZone: 'Asia/Ho_Chi_Minh',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hour12: false
+  });
+
+  if (action === 'checkin' && name) {
+    if (!state.records.some(r => r.name === name)) {
+      state.records.push({ name, time: nowStr });
+    }
+    if (state.records.length >= TOTAL_MEMBERS && !state.completedAt) {
+      state.completedAt = nowStr;
+    }
+  } else if (action === 'checkout' && name) {
+    state.records = state.records.filter(r => r.name !== name);
+    if (state.records.length < TOTAL_MEMBERS) {
+      state.completedAt = null;
+    }
+  }
+
+  await env.ATTENDANCE_KV.put(key, JSON.stringify(state));
+  return jsonResponse(state);
+}
+`;
+
+    function copyPagesFunctionCode() {
+      copyTextToClipboard(PAGES_FUNCTION_CODE, 'functions/api/attendance.js 코드가 복사되었습니다!');
+    }
+
+    // =========================================================
+    // 12. APP INITIALIZATION
+    // =========================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSchedule();
+      renderVietFoods();
+      renderOurMeals();
+      renderShopping();
+      renderChecklist();
+      renderPhrases();
+      initNickname();
+      initAttendanceSessions();
+      calcFromVnd();
+      fetchAttendance(false);
+    });
+  </script>
+</body>
+</html>
