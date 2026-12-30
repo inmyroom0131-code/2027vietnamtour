@@ -315,40 +315,84 @@
         <!-- Admin & Cloudflare Pages + GitHub Setup Panel -->
         <details class="bg-slate-800 text-white rounded-2xl p-4 shadow-sm text-xs space-y-3">
           <summary class="font-extrabold cursor-pointer flex items-center justify-between select-none">
-            <span>🛠️ 관리자 설정 · GitHub & Cloudflare Pages 연동</span>
+            <span>🛠️ 관리자 모드 · 출석 초기화 & 연동 설정</span>
             <i class="fa-solid fa-chevron-down text-[10px] text-slate-400"></i>
           </summary>
 
           <div class="pt-3 border-t border-slate-700 space-y-3">
-            <div class="flex items-center justify-between gap-2 bg-slate-900/60 p-3 rounded-xl">
-              <div>
-                <p class="font-extrabold text-slate-100">현재 회차 출석 초기화</p>
-                <p class="text-[10px] text-slate-400">실수로 눌렀거나 테스트 후 초기화할 때 사용</p>
+            <!-- Admin Password Lock Screen -->
+            <div id="admin-lock-box" class="bg-slate-900/70 p-3.5 rounded-xl space-y-2.5">
+              <div class="flex items-center gap-1.5 text-amber-300 font-extrabold">
+                <i class="fa-solid fa-lock"></i>
+                <span>관리자 모드 잠금 (비밀번호 필요)</span>
               </div>
-              <button id="att-reset-btn" onclick="handleAttendanceReset()" class="shrink-0 bg-red-500/90 hover:bg-red-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition">초기화</button>
+              <p class="text-[11px] text-slate-400 leading-relaxed">출석체크 초기화 및 관리자 설정을 이용하려면 관리자 비밀번호 4자리를 입력해 주세요.</p>
+              <div class="flex gap-2">
+                <input id="admin-pin-input" type="password" inputmode="numeric" maxlength="4" onkeydown="if(event.key==='Enter') unlockAdminMode()" placeholder="비밀번호 4자리" class="flex-1 bg-slate-800 border border-slate-600 rounded-xl px-3 py-2 text-xs font-extrabold text-white placeholder-slate-400 focus:outline-none focus:border-ocean-400" />
+                <button onclick="unlockAdminMode()" class="shrink-0 bg-ocean-600 hover:bg-ocean-500 active:scale-95 text-white text-xs font-extrabold px-4 py-2 rounded-xl transition">인증</button>
+              </div>
             </div>
 
-            <div class="bg-slate-900/60 p-3 rounded-xl space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <p class="font-extrabold text-ocean-300">Cloudflare Pages Functions 연동 방법</p>
-                <button onclick="copyPagesFunctionCode()" class="shrink-0 bg-ocean-600 hover:bg-ocean-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
-                  <i class="fa-regular fa-copy"></i> attendance.js 복사
-                </button>
+            <!-- Admin Unlocked Controls (Hidden until PIN 6730 verified) -->
+            <div id="admin-unlocked-box" class="hidden space-y-3">
+              <div class="flex items-center justify-between bg-emerald-950/60 border border-emerald-500/40 px-3 py-2 rounded-xl">
+                <span class="text-[11px] font-extrabold text-emerald-300 flex items-center gap-1.5">
+                  <i class="fa-solid fa-lock-open"></i> 관리자 모드 활성화됨
+                </span>
+                <button onclick="lockAdminMode()" class="text-[10px] font-bold bg-slate-700 hover:bg-slate-600 text-slate-200 px-2.5 py-1 rounded-lg transition">잠금</button>
               </div>
-              <div class="bg-slate-950/70 rounded-lg p-2.5 text-[10px] font-mono text-ocean-200 leading-relaxed">
-                📁 GitHub 저장소 구조<br />
-                ├── index.html <span class="text-slate-400">(현재 이 파일)</span><br />
-                ├── logo.jpg <span class="text-slate-400">(지구별 여행자 로고)</span><br />
-                ├── tcat.jpg <span class="text-slate-400">(티캣 로고)</span><br />
-                ├── d3fa25f6e84c0a127f396a8414a07015.jpeg <span class="text-slate-400">(TTC 트윈룸 사진)</span><br />
-                └── functions/api/attendance.js <span class="text-slate-400">(복사한 코드)</span>
+
+              <!-- Reset Controls: Current Session / By Day / All -->
+              <div class="bg-slate-900/60 p-3 rounded-xl space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-slate-100">현재 회차 출석 초기화</p>
+                    <p class="text-[10px] text-slate-400">선택된 집결 회차만 초기화 (안전을 위해 2번 클릭)</p>
+                  </div>
+                  <button id="att-reset-btn" onclick="handleAttendanceReset()" class="shrink-0 bg-amber-500/90 hover:bg-amber-600 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition">현재 회차</button>
+                </div>
+
+                <div class="pt-2.5 border-t border-slate-800 space-y-1.5">
+                  <p class="font-extrabold text-slate-100">일별 출석 초기화</p>
+                  <div class="grid grid-cols-4 gap-1.5">
+                    <button id="att-reset-day-1" onclick="handleDayReset(1)" class="bg-slate-700 hover:bg-red-500/90 text-white text-[11px] font-bold py-1.5 rounded-lg transition">Day 1</button>
+                    <button id="att-reset-day-2" onclick="handleDayReset(2)" class="bg-slate-700 hover:bg-red-500/90 text-white text-[11px] font-bold py-1.5 rounded-lg transition">Day 2</button>
+                    <button id="att-reset-day-3" onclick="handleDayReset(3)" class="bg-slate-700 hover:bg-red-500/90 text-white text-[11px] font-bold py-1.5 rounded-lg transition">Day 3</button>
+                    <button id="att-reset-day-4" onclick="handleDayReset(4)" class="bg-slate-700 hover:bg-red-500/90 text-white text-[11px] font-bold py-1.5 rounded-lg transition">Day 4</button>
+                  </div>
+                </div>
+
+                <div class="pt-2.5 border-t border-slate-800 flex items-center justify-between gap-2">
+                  <div>
+                    <p class="font-extrabold text-red-300">전체 출석 초기화</p>
+                    <p class="text-[10px] text-slate-400">Day 1~4 전체 7개 회차 기록을 모두 초기화</p>
+                  </div>
+                  <button id="att-reset-all-btn" onclick="handleAllReset()" class="shrink-0 bg-red-600 hover:bg-red-700 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg transition">전체 초기화</button>
+                </div>
               </div>
-              <ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-300 leading-relaxed">
-                <li><strong>GitHub</strong> 저장소에 위 구조대로 파일들을 업로드합니다.</li>
-                <li><strong>Cloudflare Pages</strong>에서 해당 GitHub 저장소를 연결해 배포합니다.</li>
-                <li>Cloudflare <strong>Storage & Databases → KV</strong>에서 <code>ATTENDANCE_KV</code>를 생성합니다.</li>
-                <li>배포한 Pages 프로젝트 → <strong>Settings → Bindings → Add → KV namespace</strong>에서 변수명 <code>ATTENDANCE_KV</code>를 연결 후 재배포하면 별도 주소 설정 없이 자동 연동됩니다!</li>
-              </ol>
+
+              <div class="bg-slate-900/60 p-3 rounded-xl space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <p class="font-extrabold text-ocean-300">Cloudflare Pages Functions 연동 방법</p>
+                  <button onclick="copyPagesFunctionCode()" class="shrink-0 bg-ocean-600 hover:bg-ocean-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-lg transition">
+                    <i class="fa-regular fa-copy"></i> attendance.js 복사
+                  </button>
+                </div>
+                <div class="bg-slate-950/70 rounded-lg p-2.5 text-[10px] font-mono text-ocean-200 leading-relaxed">
+                  📁 GitHub 저장소 구조<br />
+                  ├── index.html <span class="text-slate-400">(현재 이 파일)</span><br />
+                  ├── logo.jpg <span class="text-slate-400">(지구별 여행자 로고)</span><br />
+                  ├── tcat.jpg <span class="text-slate-400">(티캣 로고)</span><br />
+                  ├── d3fa25f6e84c0a127f396a8414a07015.jpeg <span class="text-slate-400">(TTC 트윈룸 사진)</span><br />
+                  └── functions/api/attendance.js <span class="text-slate-400">(복사한 코드)</span>
+                </div>
+                <ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-300 leading-relaxed">
+                  <li><strong>GitHub</strong> 저장소에 위 구조대로 파일들을 업로드합니다.</li>
+                  <li><strong>Cloudflare Pages</strong>에서 해당 GitHub 저장소를 연결해 배포합니다.</li>
+                  <li>Cloudflare <strong>Storage & Databases → KV</strong>에서 <code>ATTENDANCE_KV</code>를 생성합니다.</li>
+                  <li>배포한 Pages 프로젝트 → <strong>Settings → Bindings → Add → KV namespace</strong>에서 변수명 <code>ATTENDANCE_KV</code>를 연결 후 재배포하면 별도 주소 설정 없이 자동 연동됩니다!</li>
+                </ol>
+              </div>
             </div>
           </div>
         </details>
@@ -1698,13 +1742,13 @@
     ];
 
     const ATTENDANCE_SESSIONS = [
-      { id: 'day1_airport', label: 'Day 1 · 3/18(목) 23:30 깜란 공항 입국장 미팅', desc: '수하물 수취 후 출구 앞 전용 버스 피켓 집결' },
-      { id: 'day2_morning', label: 'Day 2 · 3/19(금) 09:00 Navy Hotel 로비 출발', desc: '체크아웃 후 빈히만 단독 보트 투어 출발 집결' },
-      { id: 'day2_dinner',  label: 'Day 2 · 3/19(금) 18:30 리조트 로비 저녁 출발', desc: '판랑 로컬 바비큐 맛집 이동 버스 탑승' },
-      { id: 'day3_morning', label: 'Day 3 · 3/20(토) 10:30 리조트 로비 관광 출발', desc: '포클롱 가라이 참 탑 & 쭝선 꼬뜨 사원 투어 출발' },
-      { id: 'day3_dinner',  label: 'Day 3 · 3/20(토) 18:30 리조트 로비 만찬 출발', desc: '판랑 라이브 랍스터 해산물 만찬 이동 버스 탑승' },
-      { id: 'day4_checkout', label: 'Day 4 · 3/21(일) 10:30 리조트 체크아웃 출발', desc: '캐리어 버스 적재 후 나트랑 시내로 이동' },
-      { id: 'day4_lotte',   label: 'Day 4 · 3/21(일) 16:30 나트랑 롯데마트 집결', desc: '자유시간 종료 후 코코 스파 & 깜란 공항 이동 집결' }
+      { id: 'day1_airport', day: 1, label: 'Day 1 · 3/18(목) 23:30 깜란 공항 입국장 미팅', desc: '수하물 수취 후 출구 앞 전용 버스 피켓 집결' },
+      { id: 'day2_morning', day: 2, label: 'Day 2 · 3/19(금) 09:00 Navy Hotel 로비 출발', desc: '체크아웃 후 빈히만 단독 보트 투어 출발 집결' },
+      { id: 'day2_dinner',  day: 2, label: 'Day 2 · 3/19(금) 18:30 리조트 로비 저녁 출발', desc: '판랑 로컬 바비큐 맛집 이동 버스 탑승' },
+      { id: 'day3_morning', day: 3, label: 'Day 3 · 3/20(토) 10:30 리조트 로비 관광 출발', desc: '포클롱 가라이 참 탑 & 쭝선 꼬뜨 사원 투어 출발' },
+      { id: 'day3_dinner',  day: 3, label: 'Day 3 · 3/20(토) 18:30 리조트 로비 만찬 출발', desc: '판랑 라이브 랍스터 해산물 만찬 이동 버스 탑승' },
+      { id: 'day4_checkout', day: 4, label: 'Day 4 · 3/21(일) 10:30 리조트 체크아웃 출발', desc: '캐리어 버스 적재 후 나트랑 시내로 이동' },
+      { id: 'day4_lotte',   day: 4, label: 'Day 4 · 3/21(일) 16:30 나트랑 롯데마트 집결', desc: '자유시간 종료 후 코코 스파 & 깜란 공항 이동 집결' }
     ];
 
     const NICKNAME_KEY = 'earth_travelers_vn_nickname_v1';
@@ -1715,8 +1759,34 @@
     let currentAttendanceState = { records: [], completedAt: null };
     let isPagesApiAvailable = false;
     let attendancePollTimer = null;
-    let resetConfirmPending = false;
-    let resetConfirmTimer = null;
+    const resetConfirmState = {};
+    const resetConfirmTimers = {};
+    const ADMIN_PIN = '6730';
+    let isAdminUnlocked = false;
+
+    function unlockAdminMode() {
+      const inputEl = document.getElementById('admin-pin-input');
+      if (!inputEl) return;
+      const pin = inputEl.value.trim();
+      if (pin === ADMIN_PIN) {
+        isAdminUnlocked = true;
+        inputEl.value = '';
+        document.getElementById('admin-lock-box').classList.add('hidden');
+        document.getElementById('admin-unlocked-box').classList.remove('hidden');
+        showToast('🔓 관리자 모드가 활성화되었습니다.');
+      } else {
+        inputEl.value = '';
+        inputEl.focus();
+        showToast('❌ 비밀번호가 일치하지 않습니다.');
+      }
+    }
+
+    function lockAdminMode() {
+      isAdminUnlocked = false;
+      document.getElementById('admin-unlocked-box').classList.add('hidden');
+      document.getElementById('admin-lock-box').classList.remove('hidden');
+      showToast('🔒 관리자 모드가 잠겼습니다.');
+    }
 
     function initNickname() {
       const selectEl = document.getElementById('nickname-input');
@@ -1934,65 +2004,107 @@
     function fillDemoAttendance() {
       const store = getDemoStore();
       const state = store[currentSessionId] || { records: [], completedAt: null };
-      const presentSet = new Set(state.records.map(r => r.name));
+      const present = new Set(state.records.map(r => r.name));
       const nowStr = getCurrentTimeStr();
-
-      for (const member of MEMBER_ROSTER) {
-        if (state.records.length >= TOTAL_MEMBERS - 1) break;
-        if (!presentSet.has(member) && member !== userNickname) {
-          state.records.push({ name: member, time: nowStr });
-          presentSet.add(member);
+      let added = 0;
+      for (const name of MEMBER_ROSTER) {
+        if (!present.has(name) && name !== userNickname && state.records.length < TOTAL_MEMBERS - 1) {
+          state.records.push({ name, time: nowStr });
+          added++;
         }
       }
       store[currentSessionId] = state;
       saveDemoStore(store);
       currentAttendanceState = state;
       renderAttendanceUI();
-      showToast('테스트용으로 19명까지 채웠습니다! 본인 출석 버튼을 눌러 완료를 확인해 보세요.');
+      showToast(added > 0 ? `테스트용 ${added}명 출석 완료! 본인 출석을 눌러 20명 완료를 확인해 보세요.` : '이미 테스트 인원이 채워져 있습니다.');
     }
 
-    async function handleAttendanceReset() {
-      const btn = document.getElementById('att-reset-btn');
-      if (!resetConfirmPending) {
-        resetConfirmPending = true;
-        btn.textContent = '정말 초기화?';
-        clearTimeout(resetConfirmTimer);
-        resetConfirmTimer = setTimeout(() => {
-          resetConfirmPending = false;
-          btn.textContent = '초기화';
-        }, 3000);
+    async function executeSessionsReset(sessionIds, successMsg) {
+      if (!isAdminUnlocked) {
+        showToast('관리자 비밀번호를 먼저 입력해 주세요.');
         return;
       }
-
-      resetConfirmPending = false;
-      clearTimeout(resetConfirmTimer);
-      btn.textContent = '초기화';
-
       if (isPagesApiAvailable) {
         try {
-          const res = await fetch(PAGES_API_ENDPOINT, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ session: currentSessionId, action: 'reset' })
-          });
-          if (res.ok) {
-            currentAttendanceState = { records: [], completedAt: null };
-            renderAttendanceUI();
-            showToast('현재 회차 출석 기록이 초기화되었습니다.');
+          const results = await Promise.all(
+            sessionIds.map(sid =>
+              fetch(PAGES_API_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ session: sid, action: 'reset' })
+              })
+            )
+          );
+          if (results.every(r => r.ok)) {
+            if (sessionIds.includes(currentSessionId)) {
+              currentAttendanceState = { records: [], completedAt: null };
+              renderAttendanceUI();
+            }
+            showToast(successMsg);
             return;
           }
+          showToast('일부 회차 초기화에 실패했습니다. 다시 시도해 주세요.');
+          return;
         } catch (e) {
-          showToast('초기화 중 오류가 발생했습니다.');
+          showToast('초기화 중 서버 통신 오류가 발생했습니다.');
           return;
         }
       }
 
       const store = getDemoStore();
-      store[currentSessionId] = { records: [], completedAt: null };
+      sessionIds.forEach(sid => {
+        store[sid] = { records: [], completedAt: null };
+      });
       saveDemoStore(store);
-      currentAttendanceState = { records: [], completedAt: null };
-      renderAttendanceUI();
-      showToast('현재 회차 출석 기록이 초기화되었습니다.');
+      if (sessionIds.includes(currentSessionId)) {
+        currentAttendanceState = { records: [], completedAt: null };
+        renderAttendanceUI();
+      }
+      showToast(successMsg);
+    }
+
+    function runTwoStepReset(key, btnId, defaultLabel, confirmLabel, onConfirm) {
+      if (!isAdminUnlocked) {
+        showToast('관리자 비밀번호를 먼저 입력해 주세요.');
+        return;
+      }
+      const btn = document.getElementById(btnId);
+      if (!btn) return;
+      if (!resetConfirmState[key]) {
+        resetConfirmState[key] = true;
+        btn.textContent = confirmLabel;
+        clearTimeout(resetConfirmTimers[key]);
+        resetConfirmTimers[key] = setTimeout(() => {
+          resetConfirmState[key] = false;
+          btn.textContent = defaultLabel;
+        }, 3000);
+        return;
+      }
+      resetConfirmState[key] = false;
+      clearTimeout(resetConfirmTimers[key]);
+      btn.textContent = defaultLabel;
+      onConfirm();
+    }
+
+    function handleAttendanceReset() {
+      runTwoStepReset('current', 'att-reset-btn', '현재 회차', '정말 초기화?', () => {
+        executeSessionsReset([currentSessionId], '현재 회차 출석 기록이 초기화되었습니다.');
+      });
+    }
+
+    function handleDayReset(dayNum) {
+      const targetIds = ATTENDANCE_SESSIONS.filter(s => s.day === dayNum).map(s => s.id);
+      runTwoStepReset('day_' + dayNum, 'att-reset-day-' + dayNum, 'Day ' + dayNum, '확인?', () => {
+        executeSessionsReset(targetIds, `Day ${dayNum} 출석 기록(${targetIds.length}개 회차)이 초기화되었습니다.`);
+      });
+    }
+
+    function handleAllReset() {
+      const allIds = ATTENDANCE_SESSIONS.map(s => s.id);
+      runTwoStepReset('all', 'att-reset-all-btn', '전체 초기화', '정말 전체?', () => {
+        executeSessionsReset(allIds, '전체 일정(Day 1~4) 출석 기록이 모두 초기화되었습니다.');
+      });
     }
 
     function renderAttendanceUI() {
