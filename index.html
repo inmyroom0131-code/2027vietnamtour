@@ -523,12 +523,12 @@
           <div class="p-3.5 space-y-3">
             <!-- 2-column Photos -->
             <div class="grid grid-cols-2 gap-2">
-              <div onclick="openLightbox('https://images.trvl-media.com/lodging/67000000/66020000/66020000/66019940/4f305cdd.jpg?impolicy=resizecrop&rw=800&rh=600&ra=fill', 'TTC 리조트 닌투언 · 리조트 & 수영장')" class="cursor-pointer relative h-32 rounded-xl overflow-hidden bg-slate-200 group">
-                <img src="https://images.trvl-media.com/lodging/67000000/66020000/66020000/66019940/4f305cdd.jpg?impolicy=resizecrop&rw=800&rh=600&ra=fill" referrerpolicy="no-referrer" alt="TTC 리조트 닌투언 외관" loading="lazy" onerror="handleImgError(this, '🌴', 'from-teal-500 to-emerald-700')" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+              <div onclick="openLightbox(document.getElementById('ttc-ext-img').currentSrc || document.getElementById('ttc-ext-img').src, 'TTC 리조트 닌투언 · 리조트 & 수영장')" class="cursor-pointer relative h-32 rounded-xl overflow-hidden bg-slate-200 group">
+                <img id="ttc-ext-img" src="https://images.trvl-media.com/lodging/67000000/66020000/66020000/66019940/4f305cdd.jpg?impolicy=resizecrop&rw=800&rh=600&ra=fill" referrerpolicy="no-referrer" alt="TTC 리조트 닌투언 외관" loading="lazy" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&q=80';}else{handleImgError(this, '🌴', 'from-teal-500 to-emerald-700');}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                 <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">리조트 · 수영장</span>
               </div>
               <div onclick="openRoomPhotoOrOfficial('https://ttchospitality.vn/ttc-hotel/ttc-resort-ninh-thuan')" class="cursor-pointer relative h-32 rounded-xl overflow-hidden bg-slate-200 group">
-                <img id="ttc-twin-img" src="d3fa25f6e84c0a127f396a8414a07015_2.jpeg" alt="TTC 리조트 닌투언 슈페리어 가든 뷰 트윈룸" loading="lazy" onerror="handleTtcRoomFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <img id="ttc-twin-img" src="ttc_room.jpg" alt="TTC 리조트 닌투언 슈페리어 가든 뷰 트윈룸" loading="lazy" onerror="handleTtcRoomFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                 <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">슈페리어 가든 뷰 트윈</span>
               </div>
             </div>
@@ -940,7 +940,14 @@
       const step = parseInt(imgEl.dataset.fallbackStep || '0', 10);
       if (step === 0) {
         imgEl.dataset.fallbackStep = '1';
-        imgEl.src = 'd3fa25f6e84c0a127f396a8414a07015.jpeg';
+        imgEl.src = 'ttc_room.jpeg';
+      } else if (step === 1) {
+        imgEl.dataset.fallbackStep = '2';
+        imgEl.src = 'ttc_room.png';
+      } else if (step === 2) {
+        imgEl.dataset.fallbackStep = '3';
+        imgEl.referrerPolicy = 'no-referrer';
+        imgEl.src = 'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=800&q=80';
       } else {
         imgEl.dataset.failed = 'true';
         handleImgError(imgEl, '🛏️', 'from-emerald-600 to-teal-800');
@@ -1639,7 +1646,7 @@ export async function onRequestPost({ request, env }) {
         tag: '나트랑 시그니처',
         desc: '숯불에 구운 돼지고기 소시지, 바삭한 튀김 만두피, 망고·오이·채소를 라이스페이퍼에 말아 고소한 땅콩·새우 특제 소스에 찍어 먹습니다.',
         tip: '나트랑 3대 넴느엉 맛집(당반꾸옌 등) 추천!',
-        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/M%E1%BA%B9t_nem_n%C6%B0%E1%BB%9Bng_Nha_Trang.jpg?width=600',
+        img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nem_n%C6%B0%E1%BB%9Bng.jpg?width=600',
         emoji: '🌯'
       },
       {
@@ -1696,15 +1703,15 @@ export async function onRequestPost({ request, env }) {
         subtitle: '투어 포함 식사 · 음료 별도',
         mapQuery: 'Bai Coc Vinh Hy',
         courses: [
-          { ko: '1. 모둠 바다달팽이 찜', en: 'Steamed assorted sea snails', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Oc_huong_luoc.jpg?width=400', emoji: '🐚' },
-          { ko: '2. 파기름 굴구이', en: 'Grilled oysters with scallion oil', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%A0u_n%C6%B0%E1%BB%9Bng_m%E1%BB%A1_h%C3%A0nh.jpg?width=400', emoji: '🦪' },
-          { ko: '3. 레몬그라스 조개찜', en: 'Steamed clams with lemongrass', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ngh%C3%AAu_h%E1%BA%A5p_s%E1%BA%A3.jpg?width=400', emoji: '🍲' },
-          { ko: '4. 오징어찜 & 라이스페이퍼', en: 'Steamed squid + rice paper', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/M%E1%BB%B1c_h%E1%BA%A5p_g%E1%BB%ABng.jpg?width=400', emoji: '🦑' },
-          { ko: '5. 타이거새우 맥주찜', en: 'Beer-steamed tiger prawns', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Steamed_shrimp.jpg?width=400', emoji: '🦐' },
-          { ko: '6. 계란 볶음밥', en: 'Egg fried rice', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Egg_fried_rice.jpg?width=400', emoji: '🍚' },
-          { ko: '7. 바다포도 & 마요네즈 소스', en: 'Sea grapes with mayonnaise sauce', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caulerpa_lentillifera.jpg?width=400', emoji: '🍇' },
-          { ko: '8. 해산물 전골 & 생쌀국수', en: 'Seafood hotpot + fresh rice noodles', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/L%E1%BA%A9u_h%E1%BA%A3i_s%E1%BA%A3n.jpg?width=400', emoji: '🥘' },
-          { ko: '9. 제철 과일 · 생수 · 물수건', en: 'Fresh fruit + bottled mineral water + cold towel', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tropical_fruit_platter.jpg?width=400', emoji: '🍉' }
+          { ko: '1. 모둠 바다달팽이 찜', en: 'Steamed assorted sea snails', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Cooked_Sea_snails.jpeg?width=500', emoji: '🐚' },
+          { ko: '2. 파기름 굴구이', en: 'Grilled oysters with scallion oil', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_oysters_20171001.jpg?width=500', emoji: '🦪' },
+          { ko: '3. 레몬그라스 조개찜', en: 'Steamed clams with lemongrass', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Steamed_Clams.JPG?width=500', emoji: '🍲' },
+          { ko: '4. 오징어찜 & 라이스페이퍼', en: 'Steamed squid + rice paper', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_squid.jpg?width=500', emoji: '🦑' },
+          { ko: '5. 타이거새우 맥주찜', en: 'Beer-steamed tiger prawns', img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=500&q=80', emoji: '🦐' },
+          { ko: '6. 계란 볶음밥', en: 'Egg fried rice', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Egg_Fried_Rice.jpg?width=500', emoji: '🍚' },
+          { ko: '7. 바다포도 & 마요네즈 소스', en: 'Sea grapes with mayonnaise sauce', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Caulerpa_lentillifera.jpg?width=500', emoji: '🍇' },
+          { ko: '8. 해산물 전골 & 생쌀국수', en: 'Seafood hotpot + fresh rice noodles', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Seafood_Hot_Pot_(2694967113).jpg?width=500', emoji: '🥘' },
+          { ko: '9. 제철 과일 · 생수 · 물수건', en: 'Fresh fruit + bottled mineral water + cold towel', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fruit_platter_at_a_party_with_kiwi_melons_strawberries_etc.JPG?width=500', emoji: '🍉' }
         ]
       },
       {
@@ -1714,12 +1721,12 @@ export async function onRequestPost({ request, env }) {
         subtitle: '현지 인기 숯불구이 전문점 · 개별 결제',
         mapQuery: 'Quan Nuong So 1 Go Ninh Thuan',
         courses: [
-          { ko: '특제 양념 소고기 숯불구이', en: 'Marinated Beef Charcoal BBQ (Bò nướng)', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=400&q=80', emoji: '🥩' },
-          { ko: '생삼겹살 · 목살 숯불구이', en: 'Grilled Pork Belly & Neck (Ba chỉ nướng)', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=400&q=80', emoji: '🥓' },
-          { ko: '사떼 매콤 오징어 · 문어 구이', en: 'Spicy Satay Grilled Squid & Octopus (Bạch tuộc nướng sa tế)', img: 'https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?w=400&q=80', emoji: '🐙' },
-          { ko: '칠리솔트 왕새우 숯불구이', en: 'Chili Salt Grilled Prawns (Tôm nướng muối ớt)', img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=400&q=80', emoji: '🦐' },
-          { ko: '파기름 · 치즈 굴구이', en: 'Grilled Oysters with Scallion / Cheese', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%A0u_n%C6%B0%E1%BB%9Bng_m%E1%BB%A1_h%C3%A0nh.jpg?width=400', emoji: '🦪' },
-          { ko: '얼큰 해산물 · 김치 전골', en: 'Spicy Seafood / Kimchi Hotpot (Lẩu)', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/L%E1%BA%A9u_h%E1%BA%A3i_s%E1%BA%A3n.jpg?width=400', emoji: '🍲' }
+          { ko: '특제 양념 소고기 숯불구이', en: 'Marinated Beef Charcoal BBQ (Bò nướng)', img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80', emoji: '🥩' },
+          { ko: '생삼겹살 · 목살 숯불구이', en: 'Grilled Pork Belly & Neck (Ba chỉ nướng)', img: 'https://images.unsplash.com/photo-1544025162-d76694265947?w=500&q=80', emoji: '🥓' },
+          { ko: '사떼 매콤 오징어 · 문어 구이', en: 'Spicy Satay Grilled Squid & Octopus (Bạch tuộc nướng sa tế)', img: 'https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?w=500&q=80', emoji: '🐙' },
+          { ko: '칠리솔트 왕새우 숯불구이', en: 'Chili Salt Grilled Prawns (Tôm nướng muối ớt)', img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=500&q=80', emoji: '🦐' },
+          { ko: '파기름 · 치즈 굴구이', en: 'Grilled Oysters with Scallion / Cheese', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_oysters_20171001.jpg?width=500', emoji: '🦪' },
+          { ko: '얼큰 해산물 · 김치 전골', en: 'Spicy Seafood / Kimchi Hotpot (Lẩu)', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Seafood_Hot_Pot_(2694967113).jpg?width=500', emoji: '🍲' }
         ]
       },
       {
@@ -1729,15 +1736,15 @@ export async function onRequestPost({ request, env }) {
         subtitle: '투어 포함 식사 · 베트남 정통 뚝배기밥 한 상',
         mapQuery: 'Com Nieu Loc Ky Phan Rang',
         courses: [
-          { ko: '1. 팬에 구운 삼겹살', en: 'Pan-seared pork belly', img: 'https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?w=400&q=80', emoji: '🥩' },
-          { ko: '2. 새콤달콤 오징어 볶음', en: 'Sweet-and-sour stir-fried squid', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/M%E1%BB%B1c_x%C3%A0o_chua_ng%E1%BB%8Dt.jpg?width=400', emoji: '🦑' },
-          { ko: '3. 감칠맛 소스 새우 조림', en: 'Shrimp braised in a savory sauce', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/T%C3%B4m_rim.jpg?width=400', emoji: '🦐' },
-          { ko: '4. 뚝배기 생선 조림', en: 'Fish braised in a clay pot', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/C%C3%A1_kho_t%E1%BB%99.jpg?width=400', emoji: '🐟' },
-          { ko: '5. 비네그레트 드레싱 샐러드', en: 'Salad with vinaigrette dressing', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=400&q=80', emoji: '🥗' },
-          { ko: '6. 새우 단호박국', en: 'Pumpkin soup with shrimp', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Canh_b%C3%AD_%C4%91%E1%BB%8F.jpg?width=400', emoji: '🎃' },
-          { ko: '7. 베트남식 뚝배기밥', en: 'Clay pot rice (Cơm niêu)', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Com_nieu.jpg?width=400', emoji: '🍚' },
-          { ko: '8. 제철 과일', en: 'Fresh fruit', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tropical_fruit_platter.jpg?width=400', emoji: '🍉' },
-          { ko: '9. 아이스티', en: 'Iced tea (Trà đá)', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Tr%C3%A0_%C4%91%C3%A1.jpg?width=400', emoji: '🧋' }
+          { ko: '1. 팬에 구운 삼겹살', en: 'Pan-seared pork belly', img: 'https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?w=500&q=80', emoji: '🥩' },
+          { ko: '2. 새콤달콤 오징어 볶음', en: 'Sweet-and-sour stir-fried squid', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Stir-fried_Squid_with_Salted_Egg.jpg?width=500', emoji: '🦑' },
+          { ko: '3. 감칠맛 소스 새우 조림', en: 'Shrimp braised in a savory sauce', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shrimp_dish_at_Korean_restaurant.jpg?width=500', emoji: '🦐' },
+          { ko: '4. 뚝배기 생선 조림', en: 'Fish braised in a clay pot', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/C%C3%A1_kho_t%E1%BB%99,_c%C3%A1_h%C3%BA.jpg?width=500', emoji: '🐟' },
+          { ko: '5. 비네그레트 드레싱 샐러드', en: 'Salad with vinaigrette dressing', img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500&q=80', emoji: '🥗' },
+          { ko: '6. 새우 단호박국', en: 'Pumpkin soup with shrimp', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Pumpkin_soup_(16943965111).jpg?width=500', emoji: '🎃' },
+          { ko: '7. 베트남식 뚝배기밥', en: 'Clay pot rice (Cơm niêu)', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Claypot_rice_xx.JPG?width=500', emoji: '🍚' },
+          { ko: '8. 제철 과일', en: 'Fresh fruit', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Fruit_platter_at_a_party_with_kiwi_melons_strawberries_etc.JPG?width=500', emoji: '🍉' },
+          { ko: '9. 아이스티', en: 'Iced tea (Trà đá)', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Iced_tea.jpg?width=500', emoji: '🧋' }
         ]
       },
       {
@@ -1747,12 +1754,12 @@ export async function onRequestPost({ request, env }) {
         subtitle: '닌추 해변 신선 활어·랍스터 전문점 · 개별 결제',
         mapQuery: 'Hai San Loc Quy Cang Ninh Chu',
         courses: [
-          { ko: '라이브 랍스터 치즈 · 갈릭 버터 구이', en: 'Live Lobster Cheese / Garlic Butter Grill', img: 'https://images.unsplash.com/photo-1553659971-f01207815844?w=400&q=80', emoji: '🦞' },
-          { ko: '신선 꽃게 맥주찜', en: 'Steamed Blue Crab with Beer (Ghẹ hấp bia)', img: 'https://images.unsplash.com/photo-1559742811-822873691df8?w=400&q=80', emoji: '🦀' },
-          { ko: '파기름 가리비 · 굴구이', en: 'Grilled Scallops & Oysters with Scallion Oil', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/H%C3%A0u_n%C6%B0%E1%BB%9Bng_m%E1%BB%A1_h%C3%A0nh.jpg?width=400', emoji: '🦪' },
-          { ko: '반건조 오징어 숯불구이', en: 'Grilled Sun-dried Squid (Mực một nắng nướng)', img: 'https://images.unsplash.com/photo-1599084993091-1cb5c0721cc6?w=400&q=80', emoji: '🦑' },
-          { ko: '타마린드 소스 새우 · 조개 볶음', en: 'Tamarind Sauce Stir-fried Prawns & Clams', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/T%C3%B4m_rim.jpg?width=400', emoji: '🦐' },
-          { ko: '해산물 볶음밥 · 얼큰 해산물 전골', en: 'Seafood Fried Rice & Hotpot', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/L%E1%BA%A9u_h%E1%BA%A3i_s%E1%BA%A3n.jpg?width=400', emoji: '🥘' }
+          { ko: '라이브 랍스터 치즈 · 갈릭 버터 구이', en: 'Live Lobster Cheese / Garlic Butter Grill', img: 'https://images.unsplash.com/photo-1553659971-f01207815844?w=500&q=80', emoji: '🦞' },
+          { ko: '신선 꽃게 맥주찜', en: 'Steamed Blue Crab with Beer (Ghẹ hấp bia)', img: 'https://images.unsplash.com/photo-1559742811-822873691df8?w=500&q=80', emoji: '🦀' },
+          { ko: '파기름 가리비 · 굴구이', en: 'Grilled Scallops & Oysters with Scallion Oil', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_oysters_20171001.jpg?width=500', emoji: '🦪' },
+          { ko: '반건조 오징어 숯불구이', en: 'Grilled Sun-dried Squid (Mực một nắng nướng)', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Grilled_squid.jpg?width=500', emoji: '🦑' },
+          { ko: '타마린드 소스 새우 · 조개 볶음', en: 'Tamarind Sauce Stir-fried Prawns & Clams', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Shrimp_dish_at_Korean_restaurant.jpg?width=500', emoji: '🦐' },
+          { ko: '해산물 볶음밥 · 얼큰 해산물 전골', en: 'Seafood Fried Rice & Hotpot', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Seafood_Hot_Pot_(2694967113).jpg?width=500', emoji: '🥘' }
         ]
       },
       {
@@ -1762,9 +1769,9 @@ export async function onRequestPost({ request, env }) {
         subtitle: '3~5인 소그룹 자유 선택 · 개별 결제',
         mapQuery: 'Dam Market Nha Trang',
         courses: [
-          { ko: '나트랑 넴느엉 (당반꾸옌 등)', en: 'Nha Trang Nem Nuong (Grilled pork rolls)', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/M%E1%BA%B9t_nem_n%C6%B0%E1%BB%9Bng_Nha_Trang.jpg?width=400', emoji: '🌯' },
-          { ko: '바삭한 해산물 반세오', en: 'Crispy Vietnamese pancake (Banh Xeo)', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh_x%C3%A8o_1.jpg?width=400', emoji: '🥞' },
-          { ko: '콩 카페 · 안 카페 코코넛 커피', en: 'Cong Caphe / An Cafe Coconut Coffee', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ca_Phe_Sua_Da.jpg?width=400', emoji: '☕' }
+          { ko: '나트랑 넴느엉 (당반꾸옌 등)', en: 'Nha Trang Nem Nuong (Grilled pork rolls)', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Nem_n%C6%B0%E1%BB%9Bng.jpg?width=500', emoji: '🌯' },
+          { ko: '바삭한 해산물 반세오', en: 'Crispy Vietnamese pancake (Banh Xeo)', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh_x%C3%A8o_1.jpg?width=500', emoji: '🥞' },
+          { ko: '콩 카페 · 안 카페 코코넛 커피', en: 'Cong Caphe / An Cafe Coconut Coffee', img: 'https://commons.wikimedia.org/wiki/Special:FilePath/Ca_Phe_Sua_Da.jpg?width=500', emoji: '☕' }
         ]
       }
     ];
