@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>2027 지구별여행자 정기해외여행 | 베트남 빈히만·판랑·나트랑</title>
 
   <!-- Tailwind CSS -->
@@ -84,6 +84,25 @@
       border: 2.5px solid #ffffff;
       box-shadow: 0 3px 8px rgba(15, 23, 42, 0.35);
     }
+
+    /* Presbyopia-friendly Font Scaling Modes (크게 / 아주 크게) */
+    html.font-lg {
+      font-size: 18.5px;
+    }
+    html.font-lg main .text-\[9px\],
+    html.font-lg nav .text-\[9px\] { font-size: 11px !important; }
+    html.font-lg main .text-\[10px\] { font-size: 12.5px !important; line-height: 1.4 !important; }
+    html.font-lg main .text-\[11px\] { font-size: 14px !important; line-height: 1.5 !important; }
+    html.font-lg .schedule-time-col { width: 3.6rem !important; }
+
+    html.font-xl {
+      font-size: 21px;
+    }
+    html.font-xl main .text-\[9px\],
+    html.font-xl nav .text-\[9px\] { font-size: 12.5px !important; }
+    html.font-xl main .text-\[10px\] { font-size: 14px !important; line-height: 1.45 !important; }
+    html.font-xl main .text-\[11px\] { font-size: 16px !important; line-height: 1.55 !important; }
+    html.font-xl .schedule-time-col { width: 4.1rem !important; }
   </style>
 </head>
 <body class="bg-slate-200 min-h-screen flex justify-center md:py-4 md:px-4">
@@ -93,10 +112,10 @@
 
     <!-- Sticky Top Header -->
     <header class="sticky top-0 z-30 bg-gradient-to-br from-ocean-900 via-ocean-800 to-teal-700 text-white shadow-md">
-      <div class="px-4 md:px-6 pt-3.5 pb-2.5 flex items-center gap-3">
+      <div class="px-3.5 md:px-6 pt-3.5 pb-2.5 flex items-center gap-2.5">
         <!-- Logo (logo.png) -->
         <div class="shrink-0">
-          <div class="w-11 h-11 md:w-12 md:h-12 rounded-full bg-white p-0.5 shadow-md ring-2 ring-white/40 overflow-hidden flex items-center justify-center">
+          <div class="w-10 h-10 md:w-12 md:h-12 rounded-full bg-white p-0.5 shadow-md ring-2 ring-white/40 overflow-hidden flex items-center justify-center">
             <img src="logo.png" alt="지구별 여행자 로고" class="w-full h-full object-cover rounded-full"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
             <span style="display:none;" class="w-full h-full rounded-full bg-ocean-100 text-ocean-800 items-center justify-center text-lg">🌍</span>
@@ -106,19 +125,36 @@
         <!-- Title -->
         <div class="min-w-0 flex-1">
           <p class="text-[11px] md:text-xs font-bold text-ocean-200 tracking-tight truncate">2027 지구별여행자 정기해외여행</p>
-          <h1 class="text-[15px] md:text-xl font-extrabold leading-tight tracking-tight truncate">베트남 빈히만 · 판랑 · 나트랑</h1>
-          <p class="text-[10px] md:text-xs text-white/80 mt-0.5">2027.03.18(목) ~ 03.22(월) · 3박 5일</p>
+          <h1 class="text-[14px] md:text-xl font-extrabold leading-tight tracking-tight truncate">베트남 빈히만 · 판랑 · 나트랑</h1>
+          <p class="text-[10px] md:text-xs text-white/80 mt-0.5 truncate">2027.03.18(목) ~ 03.22(월) · 3박 5일</p>
         </div>
 
-        <!-- All Menus Toggle Button -->
-        <button id="all-menu-toggle-btn" onclick="toggleAllMenu()" aria-label="전체 메뉴 보기"
-                class="shrink-0 flex flex-col items-center justify-center bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 rounded-xl px-2.5 py-1.5 transition">
-          <div class="flex items-center gap-1">
-            <i id="all-menu-bars" class="fa-solid fa-grip text-xs"></i>
-            <span class="text-[10px] font-extrabold bg-coral-500 text-white px-1.5 py-0.5 rounded-full leading-none">12</span>
+        <!-- Right Action Buttons: Font Size Toggle + All Menus -->
+        <div class="shrink-0 flex items-center gap-1.5 md:gap-2">
+          <!-- Mobile Compact Cycle Button -->
+          <button id="font-size-btn" onclick="cycleFontSize()" aria-label="글씨 크기 조절"
+                  class="flex md:hidden flex-col items-center justify-center bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 rounded-xl px-2 py-1.5 transition min-w-[46px]">
+            <span id="font-size-icon" class="text-xs font-extrabold leading-none">가+</span>
+            <span id="font-size-label" class="text-[9px] font-bold text-ocean-100 mt-1 leading-none">보통</span>
+          </button>
+
+          <!-- PC / Tablet Direct 3-Step Font Size Control -->
+          <div class="hidden md:flex items-center gap-1 bg-white/10 border border-white/20 rounded-xl px-2 py-1.5" role="group" aria-label="PC 글씨 크기 조절">
+            <span class="text-[11px] font-bold text-ocean-100 mr-1">🔍 글씨</span>
+            <button data-font="normal" onclick="setFontSize('normal', true)" class="font-opt-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-amber-400 text-slate-900 transition">보통</button>
+            <button data-font="lg" onclick="setFontSize('lg', true)" class="font-opt-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/15 text-white hover:bg-white/25 transition">크게</button>
+            <button data-font="xl" onclick="setFontSize('xl', true)" class="font-opt-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/15 text-white hover:bg-white/25 transition">아주 크게</button>
           </div>
-          <span class="text-[9px] font-bold text-white/95 mt-0.5 leading-none">전체메뉴</span>
-        </button>
+
+          <button id="all-menu-toggle-btn" onclick="toggleAllMenu()" aria-label="전체 메뉴 보기"
+                  class="flex flex-col items-center justify-center bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 rounded-xl px-2 py-1.5 transition">
+            <div class="flex items-center gap-1">
+              <i id="all-menu-bars" class="fa-solid fa-grip text-xs"></i>
+              <span class="text-[10px] font-extrabold bg-coral-500 text-white px-1.5 py-0.5 rounded-full leading-none">12</span>
+            </div>
+            <span class="text-[9px] font-bold text-white/95 mt-0.5 leading-none">전체메뉴</span>
+          </button>
+        </div>
       </div>
 
       <!-- Horizontal Scrollable Menu Tabs (Auto-wraps cleanly on PC) -->
@@ -162,12 +198,24 @@
       </div>
 
       <!-- Expandable All-Menus Grid Panel -->
-      <div id="all-menu-panel" class="hidden border-t border-white/15 bg-ocean-900/95 backdrop-blur-md px-3.5 md:px-6 py-3 shadow-xl">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-extrabold text-ocean-100">📌 전체 메뉴 한눈에 보기 (12개)</span>
-          <button onclick="closeAllMenu()" class="text-[11px] font-bold text-white/80 hover:text-white px-2 py-0.5 rounded-md bg-white/10">닫기 ✕</button>
+      <div id="all-menu-panel" class="hidden border-t border-white/15 bg-ocean-900/95 backdrop-blur-md px-3.5 md:px-6 py-3 shadow-xl space-y-3">
+        <!-- Font Size Direct Selector inside Menu Panel -->
+        <div class="flex items-center justify-between gap-2 bg-white/10 rounded-xl px-3 py-2">
+          <span class="text-[11px] font-extrabold text-ocean-100 shrink-0">🔍 글씨 크기</span>
+          <div class="flex items-center gap-1.5">
+            <button data-font="normal" onclick="setFontSize('normal', true)" class="font-opt-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white text-ocean-900 transition">보통</button>
+            <button data-font="lg" onclick="setFontSize('lg', true)" class="font-opt-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/15 text-white hover:bg-white/25 transition">크게</button>
+            <button data-font="xl" onclick="setFontSize('xl', true)" class="font-opt-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/15 text-white hover:bg-white/25 transition">아주 크게</button>
+          </div>
         </div>
-        <div id="all-menu-grid" class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5 md:gap-2"></div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-extrabold text-ocean-100">📌 전체 메뉴 한눈에 보기 (12개)</span>
+            <button onclick="closeAllMenu()" class="text-[11px] font-bold text-white/80 hover:text-white px-2 py-0.5 rounded-md bg-white/10">닫기 ✕</button>
+          </div>
+          <div id="all-menu-grid" class="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-1.5 md:gap-2"></div>
+        </div>
       </div>
     </header>
 
@@ -510,7 +558,7 @@
                   <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">리조트 · 수영장</span>
                 </div>
                 <div onclick="openRoomPhotoOrOfficial('https://ttchospitality.vn/ttc-hotel/ttc-resort-ninh-thuan')" class="cursor-pointer relative h-32 md:h-44 rounded-xl overflow-hidden bg-slate-200 group">
-                  <img id="ttc-twin-img" src="ttc_room.jpg" alt="TTC 리조트 닌투언 슈페리어 가든 뷰 트윈룸" loading="lazy" onerror="handleTtcRoomFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                  <img id="ttc-twin-img" src="ttc_room.jpeg" alt="TTC 리조트 닌투언 슈페리어 가든 뷰 트윈룸" loading="lazy" onerror="handleTtcRoomFallback(this)" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
                   <span class="absolute bottom-1.5 left-1.5 bg-slate-900/75 text-white text-[10px] font-bold px-2 py-0.5 rounded-md">슈페리어 가든 뷰 트윈</span>
                 </div>
               </div>
@@ -562,7 +610,7 @@
       </section>
 
       <!-- =========================================================
-           6. 베트남 주요 요리 (VERIFIED PHOTOS)
+           6. 베트남 주요 요리 (VERIFIED REAL PEXELS PHOTOS)
            ========================================================= -->
       <section id="tab-vietfood" class="tab-section space-y-3.5">
         <div class="flex items-center justify-between">
@@ -648,9 +696,19 @@
           <div class="space-y-4">
             <!-- Real-time VND <-> KRW Calculator -->
             <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white rounded-2xl p-4 shadow-md space-y-3">
-              <div class="flex items-center justify-between">
-                <h3 class="text-sm font-extrabold">💱 초간편 동(VND) ↔ 원(KRW) 계산기</h3>
-                <span class="text-[10px] font-bold bg-white/15 px-2 py-0.5 rounded-full">10,000동 ≈ 550원</span>
+              <div class="flex items-center justify-between gap-2 flex-wrap">
+                <h3 class="text-sm font-extrabold">💱 실시간 동(VND) ↔ 원(KRW) 계산기</h3>
+                <div class="flex items-center gap-1.5">
+                  <span id="exchange-rate-badge" class="text-[10px] font-bold bg-white/15 px-2 py-0.5 rounded-full">10,000동 ≈ 550원</span>
+                  <button id="exchange-refresh-btn" onclick="fetchLiveExchangeRate(true)" aria-label="실시간 환율 새로고침"
+                          class="text-[10px] font-bold bg-ocean-600 hover:bg-ocean-500 active:scale-95 text-white px-2 py-0.5 rounded-full transition flex items-center gap-1">
+                    <i id="exchange-refresh-icon" class="fa-solid fa-rotate-right"></i> 갱신
+                  </button>
+                </div>
+              </div>
+              <div class="flex items-center justify-between text-[11px] bg-white/10 rounded-xl px-3 py-1.5 text-slate-200">
+                <span id="exchange-rate-status" class="font-bold">⏳ 실시간 환율 불러오는 중...</span>
+                <span id="exchange-rate-summary" class="text-ocean-200 font-semibold">1,000원 ≈ 18,182동</span>
               </div>
               <div class="grid grid-cols-2 gap-2.5">
                 <div class="space-y-1">
@@ -687,13 +745,13 @@
           <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-2.5 text-xs">
             <h3 class="text-sm font-extrabold text-slate-800">🏷️ 베트남 현지 주요 물가표</h3>
             <div class="divide-y divide-slate-100 text-slate-700">
-              <div class="py-2 flex justify-between"><span>편의점 생수 500ml</span><span class="font-bold">6,000 ~ 10,000동 (약 350~550원)</span></div>
-              <div class="py-2 flex justify-between"><span>길거리 반미 / 쌀국수(퍼)</span><span class="font-bold">30,000 ~ 60,000동 (약 1,600~3,300원)</span></div>
-              <div class="py-2 flex justify-between"><span>현지 카페 쓰어다 (연유커피)</span><span class="font-bold">25,000 ~ 55,000동 (약 1,400~3,000원)</span></div>
-              <div class="py-2 flex justify-between"><span>맥주 (사이공·타이거 캔/병)</span><span class="font-bold">15,000 ~ 35,000동 (약 800~1,900원)</span></div>
-              <div class="py-2 flex justify-between"><span>열대과일 (망고 1kg)</span><span class="font-bold">35,000 ~ 60,000동 (약 1,900~3,300원)</span></div>
-              <div class="py-2 flex justify-between"><span>나트랑 시내 그랩(Grab) 기본 이동</span><span class="font-bold">30,000 ~ 60,000동 (약 1,600~3,300원)</span></div>
-              <div class="py-2 flex justify-between"><span>전신 마사지 90분 (스파 기준)</span><span class="font-bold">400,000 ~ 600,000동 (약 2.2~3.3만 원)</span></div>
+              <div class="py-2 flex justify-between gap-2"><span>편의점 생수 500ml</span><span class="font-bold text-right">6,000 ~ 10,000동 (약 350~550원)</span></div>
+              <div class="py-2 flex justify-between gap-2"><span>길거리 반미 / 쌀국수(퍼)</span><span class="font-bold text-right">30,000 ~ 60,000동 (약 1,600~3,300원)</span></div>
+              <div class="py-2 flex justify-between gap-2"><span>현지 카페 쓰어다 (연유커피)</span><span class="font-bold text-right">25,000 ~ 55,000동 (약 1,400~3,000원)</span></div>
+              <div class="py-2 flex justify-between gap-2"><span>맥주 (사이공·타이거 캔/병)</span><span class="font-bold text-right">15,000 ~ 35,000동 (약 800~1,900원)</span></div>
+              <div class="py-2 flex justify-between gap-2"><span>열대과일 (망고 1kg)</span><span class="font-bold text-right">35,000 ~ 60,000동 (약 1,900~3,300원)</span></div>
+              <div class="py-2 flex justify-between gap-2"><span>나트랑 시내 그랩(Grab) 기본 이동</span><span class="font-bold text-right">30,000 ~ 60,000동 (약 1,600~3,300원)</span></div>
+              <div class="py-2 flex justify-between gap-2"><span>전신 마사지 90분 (스파 기준)</span><span class="font-bold text-right">400,000 ~ 600,000동 (약 2.2~3.3만 원)</span></div>
             </div>
           </div>
         </div>
@@ -771,8 +829,85 @@
 
   <script>
     /* =========================================================================
-       1. COMMON UTILITIES
+       1. SAFE STORAGE & COMMON UTILITIES + FONT SIZE (PRESBYOPIA MODE)
        ========================================================================= */
+    const _memStorage = {};
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return Object.prototype.hasOwnProperty.call(_memStorage, key) ? _memStorage[key] : null;
+      }
+    }
+    function safeSetStorage(key, val) {
+      _memStorage[key] = String(val);
+      try {
+        window.localStorage.setItem(key, String(val));
+      } catch (e) {}
+    }
+    function safeRemoveStorage(key) {
+      delete _memStorage[key];
+      try {
+        window.localStorage.removeItem(key);
+      } catch (e) {}
+    }
+
+    const FONT_SIZE_KEY = 'earth_traveler_vn_fontsize';
+    const FONT_LEVELS = [
+      { id: 'normal', label: '보통', icon: '가+', toast: '🔍 글씨 크기: 보통 (기본)' },
+      { id: 'lg',     label: '크게', icon: '가++', toast: '🔍 글씨 크기: 크게 (큰 글씨 모드)' },
+      { id: 'xl',     label: '최대', icon: '가',   toast: '🔍 글씨 크기: 아주 크게 (최대 모드)' }
+    ];
+    let currentFontSize = 'normal';
+
+    function setFontSize(levelId, notify) {
+      const target = FONT_LEVELS.find(f => f.id === levelId) || FONT_LEVELS[0];
+      currentFontSize = target.id;
+      const root = document.documentElement;
+      root.classList.remove('font-lg', 'font-xl');
+      if (target.id === 'lg') root.classList.add('font-lg');
+      if (target.id === 'xl') root.classList.add('font-xl');
+
+      safeSetStorage(FONT_SIZE_KEY, target.id);
+
+      const btn = document.getElementById('font-size-btn');
+      const iconEl = document.getElementById('font-size-icon');
+      const labelEl = document.getElementById('font-size-label');
+      if (iconEl) iconEl.textContent = target.icon;
+      if (labelEl) labelEl.textContent = target.label;
+      if (btn) {
+        if (target.id === 'normal') {
+          btn.className = 'flex md:hidden flex-col items-center justify-center bg-white/15 hover:bg-white/25 active:scale-95 border border-white/25 rounded-xl px-2 py-1.5 transition min-w-[46px]';
+          if (labelEl) labelEl.className = 'text-[9px] font-bold text-ocean-100 mt-1 leading-none';
+        } else {
+          btn.className = 'flex md:hidden flex-col items-center justify-center bg-amber-400 hover:bg-amber-300 active:scale-95 text-slate-900 border border-amber-200 rounded-xl px-2 py-1.5 transition min-w-[46px] shadow-sm';
+          if (labelEl) labelEl.className = 'text-[9px] font-extrabold text-slate-900 mt-1 leading-none';
+        }
+      }
+
+      document.querySelectorAll('.font-opt-btn').forEach(opt => {
+        if (opt.dataset.font === target.id) {
+          opt.className = 'font-opt-btn px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-amber-400 text-slate-900 transition shadow-sm';
+        } else {
+          opt.className = 'font-opt-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white/15 text-white hover:bg-white/25 transition';
+        }
+      });
+
+      if (notify) showToast(target.toast);
+      setTimeout(updateTabScrollIndicators, 50);
+    }
+
+    function cycleFontSize() {
+      const idx = FONT_LEVELS.findIndex(f => f.id === currentFontSize);
+      const next = FONT_LEVELS[(idx + 1) % FONT_LEVELS.length];
+      setFontSize(next.id, true);
+    }
+
+    function initFontSize() {
+      const saved = safeGetStorage(FONT_SIZE_KEY);
+      setFontSize(saved || 'normal', false);
+    }
+
     function escapeHtml(str) {
       return String(str || '')
         .replace(/&/g, '&amp;')
@@ -780,6 +915,15 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function escapeJsStr(str) {
+      return String(str || '')
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '&quot;')
+        .replace(/\n/g, '\\n')
+        .replace(/\r/g, '');
     }
 
     let toastTimer = null;
@@ -822,13 +966,17 @@
 
     function openLightbox(src, caption) {
       if (!src) return;
-      document.getElementById('lightbox-img').src = src;
-      document.getElementById('lightbox-caption').textContent = caption || '';
-      document.getElementById('lightbox-modal').classList.remove('hidden');
+      const imgEl = document.getElementById('lightbox-img');
+      const capEl = document.getElementById('lightbox-caption');
+      const modalEl = document.getElementById('lightbox-modal');
+      if (imgEl) imgEl.src = src;
+      if (capEl) capEl.textContent = caption || '';
+      if (modalEl) modalEl.classList.remove('hidden');
     }
 
     function closeLightbox() {
-      document.getElementById('lightbox-modal').classList.add('hidden');
+      const modalEl = document.getElementById('lightbox-modal');
+      if (modalEl) modalEl.classList.add('hidden');
     }
 
     function handleImgError(img, emoji, gradient) {
@@ -846,15 +994,12 @@
       const step = parseInt(img.dataset.step || '0', 10);
       if (step === 0) {
         img.dataset.step = '1';
-        img.src = 'ttc_room.jpeg';
+        img.src = 'ttc_room.jpg';
       } else if (step === 1) {
         img.dataset.step = '2';
         img.src = 'ttc_room.png';
-      } else if (step === 2) {
-        img.dataset.step = '3';
-        img.dataset.isFallback = '1';
-        img.src = 'https://images.unsplash.com/photo-1595576508898-0ad5c879a061?w=800&q=80';
       } else {
+        img.dataset.isFallback = '1';
         handleImgError(img, '🛏️', 'from-emerald-600 to-teal-700');
       }
     }
@@ -1058,19 +1203,24 @@
     function renderSchedule() {
       const container = document.getElementById('schedule-container');
       if (!container) return;
-      container.innerHTML = SCHEDULE_DATA.map(day => `
+      container.innerHTML = SCHEDULE_DATA.map((day, idx) => `
         <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 flex flex-col">
           <div class="bg-gradient-to-r ${day.color} text-white px-4 py-3">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-extrabold bg-white/20 px-2.5 py-0.5 rounded-full">${day.day}</span>
-              <span class="text-[11px] font-bold text-white/90">${day.date}</span>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="text-[11px] font-extrabold bg-white/20 px-2.5 py-0.5 rounded-full shrink-0">${day.day}</span>
+                <span class="text-[11px] font-bold text-white/90 truncate">${day.date}</span>
+              </div>
+              <button onclick="copyDaySchedule(${idx})" class="shrink-0 text-[10px] font-extrabold bg-white/20 hover:bg-white/30 active:scale-95 text-white px-2.5 py-1 rounded-lg transition flex items-center gap-1">
+                <i class="fa-regular fa-copy"></i> 일별 복사
+              </button>
             </div>
             <h3 class="text-sm font-extrabold mt-1">${day.title}</h3>
           </div>
           <div class="p-3.5 divide-y divide-slate-100 flex-1">
             ${day.items.map(it => `
               <div class="py-2.5 first:pt-0.5 last:pb-0.5 flex gap-3">
-                <div class="w-11 shrink-0 pt-0.5">
+                <div class="schedule-time-col w-11 shrink-0 pt-0.5">
                   <span class="inline-block text-[11px] font-extrabold text-ocean-700 bg-ocean-50 px-1.5 py-0.5 rounded-md">${it.time}</span>
                 </div>
                 <div class="min-w-0 flex-1">
@@ -1088,6 +1238,21 @@
           </div>
         </div>
       `).join('');
+    }
+
+    function copyDaySchedule(dayIdx) {
+      const d = SCHEDULE_DATA[dayIdx];
+      if (!d) return;
+      const lines = [
+        `[2027 지구별여행자 베트남] ${d.day} (${d.date})`,
+        `■ ${d.title}`,
+        ''
+      ];
+      d.items.forEach(it => {
+        lines.push(`• ${it.time} ${it.title}`);
+        if (it.desc) lines.push(`   - ${it.desc}`);
+      });
+      copyTextToClipboard(lines.join('\n'), `${d.day} 일정이 복사되었습니다!`);
     }
 
     function copyAllSchedule() {
@@ -1126,27 +1291,25 @@
     const ADMIN_PASSWORD = '6730';
 
     let currentSessionId = ATTENDANCE_SESSIONS[0].id;
-    let currentAttendanceMap = {}; // { nickname: timestamp }
+    let currentAttendanceMap = {};
     let isRemoteApiAvailable = false;
     let isAdminUnlocked = false;
     let resetConfirmState = { mode: null, timer: null };
 
     function initAttendanceUI() {
-      // Populate nickname select
       const nickSelect = document.getElementById('nick-select');
       if (nickSelect) {
         nickSelect.innerHTML = '<option value="">-- 본인 닉네임을 선택하세요 --</option>' +
           MEMBER_ROSTER.map(name => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join('');
       }
 
-      // Populate session select
       const sessionSelect = document.getElementById('att-session-select');
       if (sessionSelect) {
         sessionSelect.innerHTML = ATTENDANCE_SESSIONS.map(s => `<option value="${s.id}">${escapeHtml(s.label)}</option>`).join('');
         sessionSelect.value = currentSessionId;
       }
 
-      const savedNick = localStorage.getItem(NICK_STORAGE_KEY);
+      const savedNick = safeGetStorage(NICK_STORAGE_KEY);
       if (savedNick && MEMBER_ROSTER.includes(savedNick)) {
         showSavedNickname(savedNick);
       }
@@ -1161,7 +1324,7 @@
         showToast('닉네임을 먼저 선택해 주세요!');
         return;
       }
-      localStorage.setItem(NICK_STORAGE_KEY, nick);
+      safeSetStorage(NICK_STORAGE_KEY, nick);
       showSavedNickname(nick);
       renderAttendanceUI();
       showToast(`${nick}님으로 설정되었습니다!`);
@@ -1182,13 +1345,13 @@
     }
 
     function getMyNickname() {
-      const saved = localStorage.getItem(NICK_STORAGE_KEY);
+      const saved = safeGetStorage(NICK_STORAGE_KEY);
       return (saved && MEMBER_ROSTER.includes(saved)) ? saved : '';
     }
 
     function getLocalAllAttendance() {
       try {
-        return JSON.parse(localStorage.getItem(LOCAL_ATT_STORAGE_KEY) || '{}');
+        return JSON.parse(safeGetStorage(LOCAL_ATT_STORAGE_KEY) || '{}');
       } catch (e) {
         return {};
       }
@@ -1197,7 +1360,7 @@
     function saveLocalSessionAttendance(sessionId, mapObj) {
       const all = getLocalAllAttendance();
       all[sessionId] = mapObj;
-      localStorage.setItem(LOCAL_ATT_STORAGE_KEY, JSON.stringify(all));
+      safeSetStorage(LOCAL_ATT_STORAGE_KEY, JSON.stringify(all));
     }
 
     function setSyncBadge(isOnline) {
@@ -1219,7 +1382,7 @@
     }
 
     async function fetchAttendance(showRefreshToast) {
-      const canTryApi = window.location.protocol.startsWith('http');
+      const canTryApi = window.location.protocol.startsWith('http') && window.location.origin !== 'null';
       if (canTryApi) {
         try {
           const res = await fetch(`/api/attendance?session=${encodeURIComponent(currentSessionId)}`, { cache: 'no-store' });
@@ -1278,7 +1441,6 @@
         }
       }
 
-      // Local fallback mode
       const nextMap = { ...currentAttendanceMap };
       if (alreadyChecked) {
         delete nextMap[nick];
@@ -1425,10 +1587,9 @@
         }
       }
 
-      // Local mode reset
       const allLocal = getLocalAllAttendance();
       targetSessionIds.forEach(sid => { allLocal[sid] = {}; });
-      localStorage.setItem(LOCAL_ATT_STORAGE_KEY, JSON.stringify(allLocal));
+      safeSetStorage(LOCAL_ATT_STORAGE_KEY, JSON.stringify(allLocal));
       currentAttendanceMap = allLocal[currentSessionId] || {};
       renderAttendanceUI();
       showToast('✅ 선택한 출석 기록이 초기화되었습니다!');
@@ -1587,56 +1748,56 @@ export async function onRequestPost({ request, env }) {
     }
 
     /* =========================================================================
-       6. VIETNAMESE FOOD GUIDE (VERIFIED REAL PHOTOS)
+       6. VIETNAMESE FOOD GUIDE (VERIFIED REAL PEXELS PHOTOS)
        ========================================================================= */
     const VIET_FOODS = [
       {
         ko: '퍼 (Phở · 소고기 쌀국수)',
         desc: '진하게 우려낸 소고기 육수에 부드러운 쌀국수와 고기, 허브를 얹은 베트남 국민 요리. 라임과 칠리를 살짝 더하면 감칠맛이 배가됩니다.',
         emoji: '🍜',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Pho-Beef-Noodles-2008.jpg/800px-Pho-Beef-Noodles-2008.jpg'
+        img: 'https://images.pexels.com/photos/34683316/pexels-photo-34683316.jpeg?auto=compress&cs=tinysrgb&w=600'
       },
       {
         ko: '반미 (Bánh Mì · 베트남 바게트 샌드위치)',
         desc: '겉은 바삭하고 속은 촉촉한 바게트에 구운 돼지고기, 파테, 절인 무·당근, 고수를 채워 넣은 대표 길거리 별미입니다.',
         emoji: '🥖',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png/800px-B%C3%A1nh_m%C3%AC_th%E1%BB%8Bt_n%C6%B0%E1%BB%9Bng.png'
+        img: 'https://images.pexels.com/photos/32961648/pexels-photo-32961648.jpeg?auto=compress&cs=tinysrgb&w=600'
       },
       {
         ko: '분짜 (Bún Chả · 숯불고기 국수)',
         desc: '숯불에 구운 돼지고기와 완자를 새콤달콤한 느억맘 소스에 담가 쌀국수, 신선한 채소와 함께 찍어 먹는 인기 메뉴입니다.',
         emoji: '🍖',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/B%C3%BAn_ch%E1%BA%A3_H%C3%A0_N%E1%BB%99i.jpg/800px-B%C3%BAn_ch%E1%BA%A3_H%C3%A0_N%E1%BB%99i.jpg'
+        img: 'https://images.pexels.com/photos/3858270/pexels-photo-3858270.jpeg?auto=compress&cs=tinysrgb&w=600'
       },
       {
         ko: '반세오 (Bánh Xèo · 베트남식 부침개)',
         desc: '강황 가루를 넣은 쌀 반죽에 새우, 돼지고기, 숙주를 넣고 바삭하게 부쳐 라이스페이퍼에 채소와 싸 먹는 요리입니다.',
         emoji: '🥞',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Banh_xeo_with_herbs.jpg/800px-Banh_xeo_with_herbs.jpg'
+        img: 'https://images.pexels.com/photos/12386427/pexels-photo-12386427.jpeg?auto=compress&cs=tinysrgb&w=600'
       },
       {
         ko: '넴느엉 (Nem Nướng · 나트랑 숯불 돼지고기 쌈)',
         desc: '나트랑 대표 별미! 달짝지근하게 구운 돼지고기 완자와 바삭한 튀김, 망고·채소를 라이스페이퍼에 싸서 특제 소스에 찍어 먹습니다.',
         emoji: '🌯',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Nem_nuong_Nha_Trang.jpg/800px-Nem_nuong_Nha_Trang.jpg'
+        img: 'https://images.pexels.com/photos/10748630/pexels-photo-10748630.jpeg?auto=compress&cs=tinysrgb&w=600'
       },
       {
         ko: '고이꾸온 (Gỏi Cuốn · 월남쌈 스프링롤)',
         desc: '투명한 라이스페이퍼에 삶은 새우, 돼지고기, 쌀국수, 향긋한 채소를 말아 땅콩 소스나 느억맘에 찍어 먹는 상큼한 에피타이저입니다.',
         emoji: '🥗',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/03/Summer_roll.jpg/800px-Summer_roll.jpg'
+        img: 'https://images.pexels.com/photos/36165416/pexels-photo-36165416.jpeg?auto=compress&cs=tinysrgb&w=600'
       },
       {
         ko: '라우무옹 싸오 또이 (모닝글로리 마늘볶음)',
         desc: '아삭한 공심채(모닝글로리)를 다진 마늘과 굴소스에 센 불로 볶아낸 밥도둑 반찬. 한국인 입맛에 100% 잘 맞습니다.',
         emoji: '🥬',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Rau_muong_xao_toi.jpg/800px-Rau_muong_xao_toi.jpg'
+        img: 'https://images.pexels.com/photos/7361029/pexels-photo-7361029.jpeg?auto=compress&cs=tinysrgb&w=600'
       },
       {
         ko: '카페 쓰어다 (Cà Phê Sữa Đá · 베트남 연유커피)',
         desc: '진하게 내린 로부스타 드립 커피에 달콤한 연유와 얼음을 듬뿍 넣은 베트남 대표 아이스 커피입니다.',
         emoji: '☕',
-        img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/A_small_cup_of_coffee.JPG/800px-A_small_cup_of_coffee.JPG'
+        img: 'https://images.pexels.com/photos/31957633/pexels-photo-31957633.jpeg?auto=compress&cs=tinysrgb&w=600'
       }
     ];
 
@@ -1645,7 +1806,7 @@ export async function onRequestPost({ request, env }) {
       if (!container) return;
       container.innerHTML = VIET_FOODS.map(f => `
         <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 flex gap-3 p-3 items-center">
-          <div onclick="openLightbox('${f.img}', '${escapeHtml(f.ko)}')" class="cursor-pointer w-24 h-24 rounded-xl overflow-hidden bg-slate-200 shrink-0">
+          <div onclick="openLightbox('${escapeJsStr(f.img)}', '${escapeJsStr(f.ko)}')" class="cursor-pointer w-24 h-24 rounded-xl overflow-hidden bg-slate-200 shrink-0">
             <img src="${f.img}" referrerpolicy="no-referrer" alt="${escapeHtml(f.ko)}" loading="lazy" onerror="handleImgError(this, '${f.emoji}', 'from-amber-500 to-orange-600')" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
           </div>
           <div class="min-w-0 flex-1">
@@ -1685,7 +1846,7 @@ export async function onRequestPost({ request, env }) {
         courses: [
           { ko: '뚝배기 생선조림 (까 코 또)', en: 'Caramelized Fish in Clay Pot', emoji: '🐟', img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&q=80' },
           { ko: '달콤짭짤 새우 조림 (똠 림)', en: 'Caramelized Braised Shrimp', emoji: '🦐', img: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=600&q=80' },
-          { ko: '모닝글로리 마늘볶음', en: 'Stir-fried Morning Glory with Garlic', emoji: '🥬', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Rau_muong_xao_toi.jpg/600px-Rau_muong_xao_toi.jpg' },
+          { ko: '모닝글로리 마늘볶음', en: 'Stir-fried Morning Glory with Garlic', emoji: '🥬', img: 'https://images.pexels.com/photos/7361029/pexels-photo-7361029.jpeg?auto=compress&cs=tinysrgb&w=600' },
           { ko: '부드러운 단호박 국', en: 'Vietnamese Pumpkin Soup', emoji: '🥣', img: 'https://images.unsplash.com/photo-1476718406336-bb5a9690ee2a?w=600&q=80' },
           { ko: '고슬고슬 뚝배기 밥 (껌 니에우)', en: 'Clay Pot Steamed Rice', emoji: '🍚', img: 'https://images.unsplash.com/photo-1516684732162-798a0062be99?w=600&q=80' },
           { ko: '열대과일 디저트 & 아이스티', en: 'Fresh Fruits & Iced Tea', emoji: '🥭', img: 'https://images.unsplash.com/photo-1553279768-865429fa0078?w=600&q=80' }
@@ -1698,9 +1859,9 @@ export async function onRequestPost({ request, env }) {
         subtitle: '4일 차 자유 중식 시간에 취향껏 골라 먹기 좋은 나트랑 대표 요리',
         mapQuery: 'Nha Trang Best Local Food',
         courses: [
-          { ko: '나트랑 넴느엉 (당반꾸옌 등)', en: 'Nha Trang Grilled Pork Rolls', emoji: '🌯', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Nem_nuong_Nha_Trang.jpg/600px-Nem_nuong_Nha_Trang.jpg' },
-          { ko: '분짜 & 반세오 전문점', en: 'Bun Cha & Crispy Banh Xeo', emoji: '🍜', img: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/B%C3%BAn_ch%E1%BA%A3_H%C3%A0_N%E1%BB%99i.jpg/600px-B%C3%BAn_ch%E1%BA%A3_H%C3%A0_N%E1%BB%99i.jpg' },
-          { ko: '콩카페 코코넛 스무디 커피', en: 'Cong Caphe Coconut Coffee', emoji: '🥥', img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&q=80' }
+          { ko: '나트랑 넴느엉 (당반꾸옌 등)', en: 'Nha Trang Grilled Pork Rolls', emoji: '🌯', img: 'https://images.pexels.com/photos/10748630/pexels-photo-10748630.jpeg?auto=compress&cs=tinysrgb&w=600' },
+          { ko: '분짜 & 반세오 전문점', en: 'Bun Cha & Crispy Banh Xeo', emoji: '🍜', img: 'https://images.pexels.com/photos/3858270/pexels-photo-3858270.jpeg?auto=compress&cs=tinysrgb&w=600' },
+          { ko: '콩카페 코코넛 스무디 커피', en: 'Cong Caphe Coconut Coffee', emoji: '🥥', img: 'https://images.pexels.com/photos/31957633/pexels-photo-31957633.jpeg?auto=compress&cs=tinysrgb&w=600' }
         ]
       }
     ];
@@ -1719,7 +1880,7 @@ export async function onRequestPost({ request, env }) {
             <div class="space-y-2 md:space-y-0 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-2.5">
               ${meal.courses.map(c => `
                 <div class="flex items-center gap-2.5 bg-slate-50 rounded-xl p-2 border border-slate-100">
-                  <div onclick="openLightbox('${c.img}', '${escapeHtml(c.ko)} (${escapeHtml(c.en)})')" class="cursor-pointer w-14 h-14 rounded-lg overflow-hidden bg-slate-200 shrink-0">
+                  <div onclick="openLightbox('${escapeJsStr(c.img)}', '${escapeJsStr(c.ko)} (${escapeJsStr(c.en)})')" class="cursor-pointer w-14 h-14 rounded-lg overflow-hidden bg-slate-200 shrink-0">
                     <img src="${c.img}" referrerpolicy="no-referrer" alt="${escapeHtml(c.ko)}" loading="lazy" onerror="handleImgError(this, '${c.emoji}', 'from-ocean-500 to-teal-600')" class="w-full h-full object-cover" />
                   </div>
                   <div class="min-w-0 flex-1">
@@ -1738,19 +1899,109 @@ export async function onRequestPost({ request, env }) {
     }
 
     /* =========================================================================
-       8. EXCHANGE CALCULATOR
+       8. REAL-TIME EXCHANGE RATE & CALCULATOR
        ========================================================================= */
-    const VND_TO_KRW_RATE = 0.055; // 10,000 VND ≈ 550 KRW
+    const FX_CACHE_KEY = 'earth_traveler_vn_fx_cache';
+    let vndToKrwRate = 0.055; // Fallback default (10,000 VND ≈ 550 KRW)
+
+    function updateExchangeRateUI(sourceLabel, isLive) {
+      const per10kKrw = Math.round(10000 * vndToKrwRate);
+      const per1kVnd = vndToKrwRate > 0 ? Math.round(1000 / vndToKrwRate) : 18182;
+
+      const badge = document.getElementById('exchange-rate-badge');
+      const status = document.getElementById('exchange-rate-status');
+      const summary = document.getElementById('exchange-rate-summary');
+
+      if (badge) {
+        badge.textContent = `10,000동 ≈ ${per10kKrw.toLocaleString('ko-KR')}원`;
+        badge.className = isLive
+          ? 'text-[10px] font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30 px-2 py-0.5 rounded-full'
+          : 'text-[10px] font-bold bg-white/15 px-2 py-0.5 rounded-full';
+      }
+      if (status) {
+        status.textContent = sourceLabel;
+      }
+      if (summary) {
+        summary.textContent = `1,000원 ≈ ${per1kVnd.toLocaleString('ko-KR')}동`;
+      }
+      calcFromVnd();
+    }
+
+    async function fetchLiveExchangeRate(showNotify) {
+      const icon = document.getElementById('exchange-refresh-icon');
+      if (icon) icon.classList.add('fa-spin');
+
+      // Load cached live rate immediately if available while fetching fresh data
+      try {
+        const cached = JSON.parse(safeGetStorage(FX_CACHE_KEY) || 'null');
+        if (cached && cached.rate > 0) {
+          vndToKrwRate = cached.rate;
+          updateExchangeRateUI(`🟢 최근 환율 (${cached.time})`, true);
+        }
+      } catch (e) {}
+
+      let fetchedRate = null;
+
+      // 1st source: open.er-api.com (no key, CORS enabled)
+      try {
+        const res = await fetch('https://open.er-api.com/v6/latest/VND', { cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          if (data && data.rates && typeof data.rates.KRW === 'number' && data.rates.KRW > 0) {
+            fetchedRate = data.rates.KRW;
+          }
+        }
+      } catch (e) {}
+
+      // 2nd fallback source: jsDelivr currency-api
+      if (!fetchedRate) {
+        try {
+          const res2 = await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/vnd.json', { cache: 'no-store' });
+          if (res2.ok) {
+            const data2 = await res2.json();
+            if (data2 && data2.vnd && typeof data2.vnd.krw === 'number' && data2.vnd.krw > 0) {
+              fetchedRate = data2.vnd.krw;
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (icon) icon.classList.remove('fa-spin');
+
+      if (fetchedRate) {
+        vndToKrwRate = fetchedRate;
+        const now = new Date();
+        const timeStr = `${now.getMonth() + 1}/${now.getDate()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        safeSetStorage(FX_CACHE_KEY, JSON.stringify({ rate: fetchedRate, time: timeStr }));
+        updateExchangeRateUI(`🟢 실시간 환율 반영 (${timeStr})`, true);
+        if (showNotify) showToast(`실시간 환율 갱신 완료! (1만동 ≈ ${Math.round(10000 * fetchedRate).toLocaleString('ko-KR')}원)`);
+      } else {
+        let cached = null;
+        try { cached = JSON.parse(safeGetStorage(FX_CACHE_KEY) || 'null'); } catch (e) {}
+        if (!cached) {
+          updateExchangeRateUI('🟡 오프라인 기본 환율 적용 중', false);
+        }
+        if (showNotify) showToast('실시간 환율을 불러오지 못해 기존 환율을 유지합니다.');
+      }
+    }
+
     function calcFromVnd() {
-      const vnd = parseFloat(document.getElementById('calc-vnd').value) || 0;
-      document.getElementById('calc-krw').value = Math.round(vnd * VND_TO_KRW_RATE);
+      const vndEl = document.getElementById('calc-vnd');
+      const krwEl = document.getElementById('calc-krw');
+      if (!vndEl || !krwEl) return;
+      const vnd = parseFloat(vndEl.value) || 0;
+      krwEl.value = Math.round(vnd * vndToKrwRate);
     }
     function calcFromKrw() {
-      const krw = parseFloat(document.getElementById('calc-krw').value) || 0;
-      document.getElementById('calc-vnd').value = Math.round(krw / VND_TO_KRW_RATE);
+      const vndEl = document.getElementById('calc-vnd');
+      const krwEl = document.getElementById('calc-krw');
+      if (!vndEl || !krwEl) return;
+      const krw = parseFloat(krwEl.value) || 0;
+      vndEl.value = vndToKrwRate > 0 ? Math.round(krw / vndToKrwRate) : 0;
     }
     function setQuickVnd(amount) {
-      document.getElementById('calc-vnd').value = amount;
+      const vndEl = document.getElementById('calc-vnd');
+      if (vndEl) vndEl.value = amount;
       calcFromVnd();
     }
 
@@ -1775,7 +2026,7 @@ export async function onRequestPost({ request, env }) {
       if (!container) return;
       container.innerHTML = SHOPPING_ITEMS.map(item => `
         <div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100 flex flex-col">
-          <div onclick="openLightbox('${item.img}', '${escapeHtml(item.name)} · ${escapeHtml(item.price)}')" class="cursor-pointer h-28 bg-slate-200 overflow-hidden">
+          <div onclick="openLightbox('${escapeJsStr(item.img)}', '${escapeJsStr(item.name)} · ${escapeJsStr(item.price)}')" class="cursor-pointer h-28 bg-slate-200 overflow-hidden">
             <img src="${item.img}" referrerpolicy="no-referrer" alt="${escapeHtml(item.name)}" loading="lazy" onerror="handleImgError(this, '${item.emoji}', 'from-coral-400 to-amber-500')" class="w-full h-full object-cover hover:scale-105 transition duration-300" />
           </div>
           <div class="p-2.5 flex-1 flex flex-col justify-between">
@@ -1827,7 +2078,7 @@ export async function onRequestPost({ request, env }) {
 
     function getSavedChecklist() {
       try {
-        return JSON.parse(localStorage.getItem(CHECKLIST_STORAGE_KEY) || '{}');
+        return JSON.parse(safeGetStorage(CHECKLIST_STORAGE_KEY) || '{}');
       } catch (e) {
         return {};
       }
@@ -1836,12 +2087,12 @@ export async function onRequestPost({ request, env }) {
     function toggleCheckItem(key) {
       const saved = getSavedChecklist();
       saved[key] = !saved[key];
-      localStorage.setItem(CHECKLIST_STORAGE_KEY, JSON.stringify(saved));
+      safeSetStorage(CHECKLIST_STORAGE_KEY, JSON.stringify(saved));
       renderChecklist();
     }
 
     function resetChecklist() {
-      localStorage.removeItem(CHECKLIST_STORAGE_KEY);
+      safeRemoveStorage(CHECKLIST_STORAGE_KEY);
       renderChecklist();
       showToast('준비물 체크리스트가 초기화되었습니다.');
     }
@@ -1919,7 +2170,7 @@ export async function onRequestPost({ request, env }) {
             <p class="text-sm font-extrabold text-ocean-700 mt-0.5">${p.vn}</p>
             <p class="text-[11px] text-slate-500 mt-0.5">[${p.pron}]</p>
           </div>
-          <button onclick="speakVietnamese('${escapeHtml(p.vn)}')" aria-label="발음 듣기"
+          <button onclick="speakVietnamese('${escapeJsStr(p.vn)}')" aria-label="발음 듣기"
                   class="shrink-0 w-9 h-9 rounded-full bg-ocean-50 hover:bg-ocean-100 active:scale-95 text-ocean-700 flex items-center justify-center transition">
             <i class="fa-solid fa-volume-high text-sm"></i>
           </button>
@@ -1931,6 +2182,7 @@ export async function onRequestPost({ request, env }) {
        12. INITIALIZATION
        ========================================================================= */
     document.addEventListener('DOMContentLoaded', () => {
+      initFontSize();
       renderAllMenuGrid();
       renderSchedule();
       initAttendanceUI();
@@ -1940,6 +2192,7 @@ export async function onRequestPost({ request, env }) {
       renderChecklist();
       renderPhrases();
       calcFromVnd();
+      fetchLiveExchangeRate(false);
 
       const nav = document.getElementById('main-tabs');
       if (nav) {
