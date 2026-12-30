@@ -251,7 +251,7 @@
           <div class="p-4 space-y-3 text-xs">
             <div class="flex items-center justify-between bg-ocean-50/70 rounded-xl p-3 border border-ocean-100">
               <div class="text-center">
-                <p class="text-[10px] font-bold text-slate-400">인천 (ICN)</p>
+                <p class="text-[10px] font-bold text-slate-400">인천 T2 (ICN)</p>
                 <p class="text-lg font-extrabold text-ocean-800">19:20</p>
                 <p class="text-[10px] text-slate-500">3/18(목) 출발</p>
               </div>
@@ -268,6 +268,9 @@
                 <p class="text-[10px] text-slate-500">현지 시각 도착</p>
               </div>
             </div>
+            <p class="text-[11px] text-slate-700 bg-ocean-50/50 rounded-xl p-2.5 border border-ocean-100">
+              • <strong>17:20 집결:</strong> 인천공항 에어서울 카운터 <strong>(제2여객터미널 3층 E구역 E2 ~ E10)</strong>
+            </p>
             <div class="flex items-center justify-between bg-slate-50 rounded-xl px-3 py-2 border border-slate-100">
               <span class="text-slate-600">항공편 코드 (입국신고용)</span>
               <button onclick="copyTextToClipboard('RS115', '항공편 코드(RS115)가 복사되었습니다!')" class="font-extrabold text-ocean-700 bg-white border border-ocean-200 px-2.5 py-1 rounded-lg active:scale-95">RS115 COPY</button>
@@ -329,7 +332,7 @@
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-base font-extrabold text-slate-800">🙋 실시간 출석체크</h2>
-            <p class="text-[11px] text-slate-500 mt-0.5">집결 시간에 맞춰 본인 닉네임으로 출석을 눌러주세요.</p>
+            <p class="text-[11px] text-slate-500 mt-0.5">표시된 집결 시간(출발 10분 전)까지 출석체크 버튼을 눌러주세요.</p>
           </div>
           <span id="att-sync-badge" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 shrink-0">🟡 로컬 미리보기</span>
         </div>
@@ -358,7 +361,7 @@
         <!-- Session Selector -->
         <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 space-y-2.5">
           <div class="flex items-center justify-between">
-            <label for="att-session-select" class="text-xs font-extrabold text-slate-700">집결 회차 선택</label>
+            <label for="att-session-select" class="text-xs font-extrabold text-slate-700">집결 회차 선택 (마감 시간 기준)</label>
             <button onclick="fetchAttendance(true)" class="text-[11px] font-bold text-ocean-700 hover:underline flex items-center gap-1">
               <i class="fa-solid fa-rotate"></i> 새로고침
             </button>
@@ -1065,7 +1068,8 @@
         subtitle: '인천 출발 → 깜란 공항 도착 → 호텔 휴식',
         color: 'from-blue-700 to-ocean-600',
         items: [
-          { time: '19:20', title: '인천 국제공항 출발 (에어서울 RS0115)', desc: '비행시간 약 5시간 40분 (시차 -2시간)', place: 'Incheon International Airport' },
+          { time: '17:20', title: '인천공항 에어서울 카운터 집결 & 출석체크', desc: '제2여객터미널 3층 E구역 E2 ~ E10 · 수속 및 단체 미팅', place: 'Incheon International Airport Terminal 2' },
+          { time: '19:20', title: '인천 국제공항 출발 (에어서울 RS0115)', desc: '비행시간 약 5시간 40분 (시차 -2시간)', place: 'Incheon International Airport Terminal 2' },
           { time: '23:00', title: '깜란 국제공항 도착 & 입국 수속', desc: '전용 35인승 버스 기사님 미팅 후 이동', place: 'Cam Ranh International Airport' },
           { time: '23:30', title: 'Navy Hotel Cam Ranh 체크인 & 휴식', desc: '2인 1실 트윈룸 (총 10실) · 다음 날 09:00 출발', place: 'Navy Hotel Cam Ranh' }
         ]
@@ -1090,7 +1094,7 @@
         subtitle: '판랑 참 탑 & 사원 → 현지식 점심 → 리조트 호캉스 → 해산물 만찬',
         color: 'from-orange-600 to-amber-500',
         items: [
-          { time: '08:00', title: '리조트 조식 뷔페 & 오전 여유', desc: '10:30 로비 집결 후 전용 버스 출발', place: 'TTC Resort Ninh Thuan' },
+          { time: '08:00', title: '리조트 조식 뷔페 & 오전 여유', desc: '10:20 로비 집결 · 10:30 전용 버스 출발', place: 'TTC Resort Ninh Thuan' },
           { time: '10:50', title: '포클롱 가라이 참 탑 (Po Klong Garai Tower)', desc: '13세기 참파 왕국 붉은 벽돌 유적지 관람 (입장권 포함)', place: 'Po Klong Garai Tower' },
           { time: '12:25', title: '쭝선 꼬뜨 사원 (Trùng Sơn Cổ Tự)', desc: '바다와 판랑 시내가 한눈에 내려다보이는 절경 사원', place: 'Trung Son Co Tu Temple' },
           { time: '14:00', title: '판랑 현지식 점심 · Lộc Ký (SET MENU 02 확정)', desc: '삼겹살 구이·오징어볶음·새우조림·뚝배기 생선조림·단호박국·뚝배기밥 9종 코스', place: 'Com Nieu Loc Ky Phan Rang' },
@@ -1104,9 +1108,9 @@
         subtitle: '나트랑 자유시간 & 쇼핑 → 코코 스파 마사지 → 귀국',
         color: 'from-indigo-700 to-violet-600',
         items: [
-          { time: '08:00', title: '리조트 조식 뷔페 & 체크아웃 준비', desc: '10:30 캐리어 적재 후 나트랑으로 출발', place: 'TTC Resort Ninh Thuan' },
+          { time: '08:00', title: '리조트 조식 뷔페 & 체크아웃 준비', desc: '10:20 로비 집결 · 10:30 캐리어 적재 후 나트랑 출발', place: 'TTC Resort Ninh Thuan' },
           { time: '12:15', title: '나트랑 담 시장 도착 & 자유시간 (4시간 15분)', desc: '짐은 버스에 보관 · 3~5인 소그룹 자유 점심, 카페, 담 시장·롯데마트 쇼핑', place: 'Dam Market Nha Trang' },
-          { time: '16:30', title: '롯데마트 나트랑 집결 → 코코 스파 이동', desc: '전원 탑승 후 깜란 코코 스파로 이동', place: 'Lotte Mart Nha Trang' },
+          { time: '16:30', title: '롯데마트 나트랑 출발 → 코코 스파 이동', desc: '16:20까지 롯데마트 집결 후 전원 탑승', place: 'Lotte Mart Nha Trang' },
           { time: '16:50', title: '코코 스파(Coco Spa) 90분 마사지 & 샤워', desc: '마사지 미참여자는 인근 이른 저녁 및 자유시간', place: 'Coco Spa Cam Ranh' },
           { time: '19:35', title: '깜란 국제공항 도착 & 출국 수속', desc: '출발 2시간 전 도착', place: 'Cam Ranh International Airport' },
           { time: '21:40', title: '에어부산 BX0104 출발 → 3/22(월) 04:40 인천 도착', desc: '즐거운 여행 마무리!', place: 'Cam Ranh International Airport' }
@@ -1181,13 +1185,13 @@
     const ADMIN_PIN = '6730';
 
     const ATT_SESSIONS = [
-      { id: 'd1_airport', day: 1, label: 'Day 1 (3/18) 23:00 깜란 공항 집결' },
-      { id: 'd2_checkout', day: 2, label: 'Day 2 (3/19) 09:00 Navy Hotel 출발' },
-      { id: 'd2_dinner', day: 2, label: 'Day 2 (3/19) 18:30 저녁 바비큐 출발' },
-      { id: 'd3_tour', day: 3, label: 'Day 3 (3/20) 10:30 판랑 시내 투어 출발' },
-      { id: 'd3_dinner', day: 3, label: 'Day 3 (3/20) 18:30 해산물 만찬 출발' },
-      { id: 'd4_checkout', day: 4, label: 'Day 4 (3/21) 10:30 리조트 체크아웃 출발' },
-      { id: 'd4_lotte', day: 4, label: 'Day 4 (3/21) 16:30 롯데마트 집결' }
+      { id: 'd1_airport', day: 1, label: 'Day 1 (3/18) 17:20 인천공항 에어서울 카운터 (제2여객터미널 3층 E구역 E2 ~ E10)' },
+      { id: 'd2_checkout', day: 2, label: 'Day 2 (3/19) 08:50 Navy Hotel 집결 (09:00 출발)' },
+      { id: 'd2_dinner', day: 2, label: 'Day 2 (3/19) 18:20 저녁 바비큐 집결 (18:30 출발)' },
+      { id: 'd3_tour', day: 3, label: 'Day 3 (3/20) 10:20 판랑 시내 투어 집결 (10:30 출발)' },
+      { id: 'd3_dinner', day: 3, label: 'Day 3 (3/20) 18:20 해산물 만찬 집결 (18:30 출발)' },
+      { id: 'd4_checkout', day: 4, label: 'Day 4 (3/21) 10:20 리조트 체크아웃 집결 (10:30 출발)' },
+      { id: 'd4_lotte', day: 4, label: 'Day 4 (3/21) 16:20 롯데마트 집결 (16:30 출발)' }
     ];
 
     let currentSessionId = ATT_SESSIONS[0].id;
